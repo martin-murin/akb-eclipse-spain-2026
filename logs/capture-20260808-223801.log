@@ -1,0 +1,12 @@
+22:38:01.251  === eclipse-capture: totality ===
+22:38:01.253  duration=75s  interval=1200ms
+22:38:01.550    expprogram = M
+22:38:01.643    exposurecompensation = 0
+22:38:01.725    capturemode = Bracketing S 3.0 Steps 5 Pictures
+22:38:01.810    shutterspeed = 1/60
+22:38:01.898    f-number = f/7.1
+22:38:01.982    iso = 400
+22:38:02.061    imagequality = RAW+JPEG (X.Fine)
+22:38:02.137    focusmode = Manual
+22:38:02.218    battery = 11%
+22:38:02.222  ladder: 5 frames/cycle — expect 12 complete cycles

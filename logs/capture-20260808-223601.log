@@ -1,0 +1,77 @@
+22:36:01.149  === eclipse-capture: totality ===
+22:36:01.150  duration=75s  interval=1200ms
+22:36:01.557    expprogram = M
+22:36:01.663    exposurecompensation = 0
+22:36:01.753    capturemode = Bracketing S 3.0 Steps 5 Pictures
+22:36:01.862    shutterspeed = 1/8
+22:36:01.992    f-number = f/7.1
+22:36:02.087    iso = 400
+22:36:02.200    imagequality = RAW+JPEG (X.Fine)
+22:36:02.351    focusmode = Manual
+22:36:02.473    battery = 12%
+22:36:02.477  ladder: 5 frames/cycle — expect 12 complete cycles
+22:36:16.550  >>> GO — 75s
+22:36:16.702  frame   1  ladder 1/5  t+0.152s
+22:36:17.883  frame   2  ladder 2/5  t+1.333s
+22:36:19.121  frame   3  ladder 3/5  t+2.571s
+22:36:20.374  frame   4  ladder 4/5  t+3.823s
+22:36:21.607  frame   5  ladder 5/5  t+5.057s
+22:36:22.832  frame   6  ladder 1/5  t+6.282s
+22:36:24.084  frame   7  ladder 2/5  t+7.534s
+22:36:25.309  frame   8  ladder 3/5  t+8.759s
+22:36:26.573  frame   9  ladder 4/5  t+10.023s
+22:36:27.739  frame  10  ladder 5/5  t+11.189s
+22:36:28.980  frame  11  ladder 1/5  t+12.430s
+22:36:30.230  frame  12  ladder 2/5  t+13.680s
+22:36:31.454  frame  13  ladder 3/5  t+14.904s
+22:36:32.704  frame  14  ladder 4/5  t+16.154s
+22:36:33.930  frame  15  ladder 5/5  t+17.380s
+22:36:35.158  frame  16  ladder 1/5  t+18.608s
+22:36:36.405  frame  17  ladder 2/5  t+19.855s
+22:36:37.666  frame  18  ladder 3/5  t+21.116s
+22:36:38.845  frame  19  ladder 4/5  t+22.295s
+22:36:40.088  frame  20  ladder 5/5  t+23.538s
+22:36:41.325  frame  21  ladder 1/5  t+24.775s
+22:36:42.575  frame  22  ladder 2/5  t+26.025s
+22:36:43.844  frame  23  ladder 3/5  t+27.294s
+22:36:45.070  frame  24  ladder 4/5  t+28.520s
+22:36:46.269  frame  25  ladder 5/5  t+29.719s
+22:36:47.519  frame  26  ladder 1/5  t+30.969s
+22:36:48.764  frame  27  ladder 2/5  t+32.214s
+22:36:49.999  frame  28  ladder 3/5  t+33.449s
+22:36:51.262  frame  29  ladder 4/5  t+34.712s
+22:36:52.429  frame  30  ladder 5/5  t+35.879s
+22:36:53.663  frame  31  ladder 1/5  t+37.113s
+22:36:54.902  frame  32  ladder 2/5  t+38.352s
+22:36:56.128  frame  33  ladder 3/5  t+39.578s
+22:36:57.371  frame  34  ladder 4/5  t+40.821s
+22:36:58.597  frame  35  ladder 5/5  t+42.047s
+22:36:59.830  frame  36  ladder 1/5  t+43.280s
+22:37:01.104  frame  37  ladder 2/5  t+44.554s
+22:37:02.295  frame  38  ladder 3/5  t+45.745s
+22:37:03.534  frame  39  ladder 4/5  t+46.984s
+22:37:04.769  frame  40  ladder 5/5  t+48.219s
+22:37:05.983  frame  41  ladder 1/5  t+49.433s
+22:37:07.220  frame  42  ladder 2/5  t+50.670s
+22:37:08.463  frame  43  ladder 3/5  t+51.913s
+22:37:09.688  frame  44  ladder 4/5  t+53.138s
+22:37:10.926  frame  45  ladder 5/5  t+54.376s
+22:37:12.218  frame  46  ladder 1/5  t+55.668s
+22:37:13.439  frame  47  ladder 2/5  t+56.890s
+22:37:14.698  frame  48  ladder 3/5  t+58.148s
+22:37:15.832  frame  49  ladder 4/5  t+59.282s
+22:37:17.111  frame  50  ladder 5/5  t+60.562s
+22:37:18.324  frame  51  ladder 1/5  t+61.774s
+22:37:19.506  frame  52  ladder 2/5  t+62.956s
+22:37:20.750  frame  53  ladder 3/5  t+64.200s
+22:37:21.986  frame  54  ladder 4/5  t+65.436s
+22:37:23.211  frame  55  ladder 5/5  t+66.661s
+22:37:24.444  frame  56  ladder 1/5  t+67.894s
+22:37:25.675  frame  57  ladder 2/5  t+69.125s
+22:37:26.909  frame  58  ladder 3/5  t+70.359s
+22:37:28.146  frame  59  ladder 4/5  t+71.597s
+22:37:29.389  frame  60  ladder 5/5  t+72.839s
+22:37:30.665  frame  61  ladder 1/5  t+74.115s
+22:37:31.582  <<< DONE — 61 frames in 75.32s (0 failed, ~12 complete ladders)
+22:37:31.584  *** SOLAR FILTER BACK ON ***
+22:37:31.585  offload with: ./scripts/offload.sh

@@ -1,0 +1,30 @@
+22:42:03.320  === eclipse-capture: OFFLINE stub test ===
+22:42:03.340  camera : M | f/7.1 | ISO 400 | RAW | focus Manual | EC 0 | batt 95%
+22:42:03.341  bracket: Bracketing S 3.0 Steps 5 Pictures
+22:42:03.356  ladder : 5 frames x 3.0 EV, base 1/60
+22:42:03.358           pos 1/5   EV +0.0   -> 1/60
+22:42:03.359           pos 2/5   EV -3.0   -> 1/500
+22:42:03.360           pos 3/5   EV +3.0   -> 1/8
+22:42:03.361           pos 4/5   EV -6.0   -> 1/4000
+22:42:03.362           pos 5/5   EV +6.0   -> 1s
+22:42:03.363  plan   : 14s @ 1200ms -> ~2 ladders (~10 frames)
+22:42:03.365  >>> GO — 14s, target ~2 ladders
+22:42:03.522  frame   1  ladder  1/2   pos 1/5  EV +0.0  1/60     t+0.157s
+22:42:04.759  frame   2  ladder  1/2   pos 2/5  EV -3.0  1/500    t+1.393s
+22:42:05.998  frame   3  ladder  1/2   pos 3/5  EV +3.0  1/8      t+2.632s
+22:42:07.235  frame   4  ladder  1/2   pos 4/5  EV -6.0  1/4000   t+3.870s
+22:42:08.468  frame   5  ladder  1/2   pos 5/5  EV +6.0  1s       t+5.103s
+22:42:09.705  frame   6  ladder  2/2   pos 1/5  EV +0.0  1/60     t+6.339s
+22:42:10.940  frame   7  ladder  2/2   pos 2/5  EV -3.0  1/500    t+7.574s
+22:42:12.174  frame   8  ladder  2/2   pos 3/5  EV +3.0  1/8      t+8.808s
+22:42:13.409  frame   9  ladder  2/2   pos 4/5  EV -6.0  1/4000   t+10.043s
+22:42:14.648  frame  10  ladder  2/2   pos 5/5  EV +6.0  1s       t+11.282s
+22:42:15.885  frame  11  ladder  3/2   pos 1/5  EV +0.0  1/60     t+12.519s
+22:42:17.121  frame  12  ladder  3/2   pos 2/5  EV -3.0  1/500    t+13.755s
+22:42:17.398  <<< DONE in 14.33s
+22:42:17.400      frames  : 12   (0 failed)
+22:42:17.402      ladders : 2 complete, 1 partial (2/5 frames)
+22:42:17.403      coverage: ~2 frames at each of the 5 exposures
+22:42:17.404  *** SOLAR FILTER BACK ON ***
+22:42:17.406  verify : ./scripts/exif-summary.sh <dir>     (checks the ladder really fired)
+22:42:17.407  offload: ./scripts/offload.sh /path/to/card

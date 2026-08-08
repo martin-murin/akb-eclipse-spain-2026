@@ -1,0 +1,19 @@
+# Image data — never in git.
+# 651 MB as of 2026-08-09, and a single 85 s totality run adds ~7.4 GB.
+# Back these up to disk/cloud, not to version control.
+captures/
+*.arw
+*.ARW
+*.jpg
+*.JPG
+*.jpeg
+*.cr2
+*.cr3
+*.nef
+*.dng
+
+# Editor / OS noise
+*.swp
+*.swo
+*~
+.DS_Store

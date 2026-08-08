@@ -1,0 +1,25 @@
+20:51:34.828  === eclipse-capture: bench: ladder pacing ===
+20:51:34.830  duration=10s  interval=1200ms
+20:51:35.298    expprogram = M
+20:51:35.437    exposurecompensation = 0
+20:51:35.565    capturemode = Bracketing S 3.0 Steps 5 Pictures
+20:51:35.669    shutterspeed = 1/60
+20:51:35.793    f-number = f/7.1
+20:51:35.937    iso = 400
+20:51:36.081    imagequality = RAW+JPEG (X.Fine)
+20:51:36.203    focusmode = Manual
+20:51:36.348    battery = 42%
+20:51:36.353  ladder: 5 frames/cycle — expect 1 complete cycles
+20:51:36.357  >>> GO — 10s
+20:51:36.506  frame   1  ladder 1/5  t+0.150s
+20:51:37.703  frame   2  ladder 2/5  t+1.347s
+20:51:38.970  frame   3  ladder 3/5  t+2.613s
+20:51:40.143  frame   4  ladder 4/5  t+3.786s
+20:51:41.383  frame   5  ladder 5/5  t+5.027s
+20:51:42.603  frame   6  ladder 1/5  t+6.247s
+20:51:43.831  frame   7  ladder 2/5  t+7.475s
+20:51:45.086  frame   8  ladder 3/5  t+8.729s
+20:51:46.259  frame   9  ladder 4/5  t+9.903s
+20:51:46.375  <<< DONE — 9 frames in 10.19s (0 failed, ~1 complete ladders)
+20:51:46.377  *** SOLAR FILTER BACK ON ***
+20:51:46.378  offload with: ./scripts/offload.sh

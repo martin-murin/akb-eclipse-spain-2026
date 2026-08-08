@@ -1,0 +1,19 @@
+20:21:08.872  === eclipse-capture: bench: paced triggering ===
+20:21:08.873  duration=12s  start_at=now
+20:21:09.077    expprogram = A
+20:21:09.230    capturemode = Bracketing C 3.0 Steps 5 Pictures
+20:21:09.364    shutterspeed = 1/640
+20:21:09.513    f-number = f/8
+20:21:09.654    imagequality = RAW
+20:21:09.777    focusmode = Manual
+20:21:09.907    battery = 56%
+20:21:10.029  >>> GO — triggering for 12s (interval 2500ms)
+20:21:10.033  trigger   1  t+0.173s
+20:21:12.559  trigger   2  t+2.667s
+20:21:15.100  trigger   3  t+5.206s
+20:21:17.641  trigger   4  t+7.756s
+20:21:20.148  trigger   5  t+10.258s
+20:21:22.034  <<< DONE — 5 triggers in 12.5s (0 failed)
+20:21:22.035  *** PUT THE SOLAR FILTER BACK ON ***
+20:21:22.037  images are on the card; offload with: gphoto2 --get-all-files
+20:21:22.038  log: logs/capture-20260808-202108.log
