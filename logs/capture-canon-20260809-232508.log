@@ -1,0 +1,18 @@
+23:25:08.292  === eclipse-capture-canon: Canon Totality Capture (Experiment 2) ===
+23:25:10.286  camera : Canon EOS (Manual) | f/8 | ISO 400 | format RAW | target Memory card | batt 100%
+23:25:10.290  ladder : 6 frames (1/320 1/160 1/80 1/40 1/20 1/10)
+23:25:10.293  plan   : 6s @ 1000ms interval -> ~1 complete ladders (~6 frames)
+23:25:10.297  >>> GO — 6s, target ~1 ladders
+23:25:11.076  frame   1  ladder  1/1   pos 1/6  shutter 1/320    t+0.776s
+23:25:12.071  frame   2  ladder  1/1   pos 2/6  shutter 1/160    t+1.772s
+23:25:13.845  frame   3  ladder  1/1   pos 3/6  shutter 1/80     t+3.545s
+23:25:14.236  frame   4  ladder  1/1   pos 4/6  *** FAILED ***
+23:25:15.943  frame   5  ladder  1/1   pos 5/6  shutter 1/20     t+5.643s
+23:25:16.323  frame   6  ladder  1/1   pos 6/6  *** FAILED ***
+23:25:16.339  <<< DONE in 6.40s
+23:25:16.342      frames  : 6   (2 failed)
+23:25:16.346      ladders : 0 complete
+23:25:16.348      coverage: ~0 frames at each of the 6 exposures
+23:25:16.350  *** SOLAR FILTER BACK ON ***
+23:25:16.352  verify : ./scripts/exif-summary.sh <dir>     (checks exposure ladder)
+23:25:16.353  offload: ./scripts/offload.sh /path/to/card

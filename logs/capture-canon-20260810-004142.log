@@ -1,0 +1,22 @@
+00:41:42.285  === eclipse-capture-canon: Canon Totality Capture (Experiment 2) ===
+00:41:43.931  camera : Canon EOS (Manual) | f/8 | ISO 400 | format RAW | target Memory card | batt 100%
+00:41:43.934  SD card: starting at file #187
+00:41:43.937  ladder : 6 frames (1/320 1/160 1/80 1/40 1/20 1/10)
+00:41:43.940  plan   : 6s @ 1000ms interval -> ~1 complete ladders (~6 frames)
+00:41:43.944  >>> GO — 6s, target ~1 ladders
+00:41:44.596  frame   1  ladder  1/1   pos 1/6  shutter 1/320    t+0.651s
+00:41:46.078  frame   2  ladder  1/1   pos 2/6  shutter 1/160    t+2.133s
+00:41:46.759  frame   3  ladder  1/1   pos 3/6  shutter 1/80     t+2.813s
+00:41:48.443  frame   4  ladder  1/1   pos 4/6  shutter 1/40     t+4.497s
+00:41:49.765  frame   5  ladder  1/1   pos 5/6  shutter 1/20     t+5.820s
+00:41:50.817  frame   6  ladder  1/1   pos 6/6  shutter 1/10     t+6.872s
+00:41:50.834  <<< DONE totality capture in 6.889s
+00:41:50.837      frames  : 6   (0 failed)
+00:41:50.841      ladders : 1 complete
+00:41:50.843      coverage: ~1 frames at each of the 6 exposures
+00:41:50.845  *** SOLAR FILTER BACK ON ***
+00:41:52.611  === Auto-downloading 5 new photos (#188 to #192) from SD card to PC ===
+00:41:59.283  ✓ Successfully copied 5 photos to captures/raw/
+00:41:59.288  total run time: 17.530s (including setup, capture & PC offload)
+00:41:59.290  verify : ./scripts/exif-summary.sh captures/raw     (checks exposure ladder)
+00:41:59.292  offload: ./scripts/offload.sh /path/to/card
