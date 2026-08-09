@@ -61,6 +61,8 @@ Everything below happens indoors, camera on the desk.
 
 5. **Menu settings that PTP cannot reach** — set by hand, verify by eye:
    - Long Exposure NR → **OFF** (critical: doubles every ≥1 s exposure)
+     **Quick empirical test:** shoot one 30 s frame and time it. ~35 s total = off.
+     ~65 s = on. (Verified off on 2026-08-09.)
    - High ISO NR → **OFF**
    - Silent/electronic shutter → decide (silent avoids vibration; may limit bracketing)
    - Image quality → **RAW** (or RAW+JPEG for field previews)

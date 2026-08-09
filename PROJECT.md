@@ -10,6 +10,36 @@ Frames are merged in post into a single high-dynamic-range corona image.
 
 ---
 
+## 📌 State when we stopped — 2026-08-09, 01:45
+
+**⚠️ The camera is NOT in eclipse config.** It was disconnected mid-restore, so it
+is still set up for last night's long-exposure test:
+
+| | Left at | Should be |
+|---|---|---|
+| `capturemode` | **Single Shot** — bracketing OFF | `Bracketing S 3.0 Steps 5 Pictures` |
+| `shutterspeed` | **30** | `1/60` |
+| `iso` | **2000** | `400` |
+| `f-number` | `f/6.7` | `f/6.7` ✅ (keep — it is wide open at 500 mm) |
+
+**First thing tomorrow: `./scripts/configure.sh`, then `./scripts/preflight.sh`.**
+
+### Night test results (2026-08-09)
+- Long-exposure ladder ran clean: 6 frames, 0 failed, correct EV order.
+- **Long Exposure NR verified OFF** — a 30 s frame took 36 s including download.
+- Frames looked hazy/veiled, and +2.5 stops (ISO 2000, wide open) made it **worse**,
+  not better — the wash came up with the signal.
+- **Context: aimed at distant hills from a terrace with artificial lighting.** So the
+  veil is almost certainly atmospheric scattering over several km of low, humid,
+  light-polluted air — not dew, and not underexposure. The apparent "defocus" of
+  nearby foliage is expected if focus was set on the hills.
+- **This is a useful eclipse-day preview:** it is the same physics as the Sun at 6°
+  through ~9 airmasses. When a frame is *veiled* rather than *underexposed*, more
+  exposure amplifies the veil. Remember this before lengthening the base exposure
+  after the rehearsal.
+
+---
+
 ## ⚠️ 0. OPEN BLOCKER — triggered frames are NOT being saved
 
 **Discovered 2026-08-08, 4 days out. This breaks the current architecture until fixed.**
@@ -306,24 +336,39 @@ day, or a fuller card (SD cards slow as they fill) could push it into backing up
 > previews — which matter far less than not stalling during the only 85 seconds
 > that count. Keep RAW+JPEG for rehearsals, where previews are genuinely useful.
 
-### 🔴 Finding 13 — `f-number` cannot be set over USB in M mode either
-With the lens at 500 mm and the camera in **M**, aperture writes are ignored in
-**both** directions:
-```
-set f/8  -> f/7.1     set f/11 -> f/7.1     set f/9 -> f/7.1
-(3 retries with a 2 s settle each: no movement)
-```
-It *was* settable earlier, while the mode dial was on **A**. So aperture joins
-`expprogram` and `exposurecompensation`: **in M mode the front control dial owns it,
-and PTP loses.** Note the advertised choice list (f/1 … f/29) is generic and does
-NOT reflect what the lens offers — do not trust it.
+### 🟢 Finding 13 — RESOLVED: aperture IS fully settable over USB
 
-**→ Set the aperture on the camera by hand, then verify from EXIF, not `--get-config`.**
+Claimed twice, wrongly, that the front dial owned aperture in M mode. **It does not.**
 
-**Practically this is fine.** f/7.1 at 500 mm is ~1/3 stop from wide open (f/6.7) and
-1/3 stop faster than the f/8 originally planned — which we *want*, given ~3 stops of
-extinction. **What matters is that it is constant and known, and it is.** Recommend
-simply accepting **f/7.1** and recording it, rather than fighting the dial.
+| Attempt | Result |
+|---|---|
+| 2026-08-08: set `f/8`, `f/9`, `f/11` (3 retries each) | all read back `f/7.1` — I concluded "frozen" |
+| 2026-08-09: set `f/6.3` | moved to **`f/6.7`** — clamped to the lens max at 500 mm |
+| 2026-08-09: set `f/8` via `configure.sh` | **`f/8` ✅ — stuck first time** |
+
+Opening up works, stopping down works. **The cause of the original failures is
+unknown** — and rather than invent a third theory, the operational answer is the
+one already built into `configure.sh`: **write, settle, read back, retry.** That
+loop handles it regardless of cause.
+
+Also note `f-number` tracks the lens: it read `f/6.7` at 500 mm and `f/6.3` after
+the zoom moved. **Set the zoom first, then the aperture, then verify.**
+
+> **Three wrong calls on this project, all the same shape:** a read-back that
+> didn't change, interpreted as "the camera refused the write", when the real cause
+> was clamping, staleness, or invisibility. **A non-changing read-back is not
+> evidence of refusal.** Test in the direction that must succeed, and let the
+> retry loop do the rest.
+
+### Aperture decision: **f/8**, not wide open
+
+Wide open at 500 mm is `f/6.7` — ⅔ stop more light, which is tempting against ~3
+stops of extinction. **Going with `f/8` anyway**, because:
+- Less vignetting. **Vignetting is a smooth radial falloff that mimics the corona**
+  (see the flats discussion in the runsheet) — the less there is, the less the flats
+  have to correct and the less risk of baking a fake gradient into the result.
+- Sharper: this lens is soft wide open at the long end.
+- The ⅔ stop is cheaper to buy back with ISO than the vignetting is to remove.
 
 ### 🔴 Finding 14 — the SD card is INVISIBLE over PTP
 In Sony "PC Remote" mode the camera exposes **no storage device at all**:
@@ -622,7 +667,11 @@ should run from a frozen, tested copy — do not edit scripts on eclipse day.
 - [x] Benchmarked set-config vs trigger latency → **architecture decided** (§2)
 - [x] Framing / image-scale math for 150-500 mm (§3)
 - [x] Location fixed: **Ebro valley / Zaragoza** → C2 20:29:02, C3 20:30:27, **85 s**
-- [x] **Mode dial → M**, exp-comp dial → 0, High ISO NR off, Long Exposure NR off
+- [x] **Mode dial → M**, exp-comp dial → 0, High ISO NR off
+- [x] **Long Exposure NR VERIFIED off empirically** (2026-08-09): a 30 s exposure
+      completed in 36 s total *including download*. With LENR on the camera shoots
+      an equal-length dark frame after every exposure ≥1 s, so it would have been
+      60 s+. This is the cheapest way to test it — no menu diving required
 - [x] Applied all USB-settable config (`scripts/configure.sh`) — RAW, Manual focus,
       Daylight WB, ISO 400, `Bracketing S 3.0 Steps 5 Pictures`, base `1/60`
 - [x] **Exposure ladder PROVEN by EXIF** (Finding 9): 1/2000·1/250·1/30·1/4·2s,

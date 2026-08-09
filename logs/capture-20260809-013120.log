@@ -1,0 +1,24 @@
+01:31:20.975  === eclipse-capture: NIGHT TEST: long-exposure ladder 1-16s ===
+01:31:22.027  camera : M | f/7.1 | ISO 400 | RAW+JPEG (X.Fine) | focus Manual | EC 0 | batt 97%
+01:31:22.028  bracket: Bracketing S 1.0 Steps 5 Pictures
+01:31:22.044  ladder : 5 frames x 1.0 EV, base 4
+01:31:22.046           pos 1/5   EV +0.0   -> 4s
+01:31:22.047           pos 2/5   EV -1.0   -> 2s
+01:31:22.048           pos 3/5   EV +1.0   -> 8s
+01:31:22.049           pos 4/5   EV -2.0   -> 1s
+01:31:22.050           pos 5/5   EV +2.0   -> 15s
+01:31:22.051  plan   : 95s @ 17000ms -> ~1 complete ladders (~5 frames)
+01:31:22.053  >>> GO — 95s, target ~1 ladders
+01:31:22.168  frame   1  ladder  1/1   pos 1/5  EV +0.0  4s       t+0.114s
+01:31:39.214  frame   2  ladder  1/1   pos 2/5  EV -1.0  2s       t+17.160s
+01:31:56.250  frame   3  ladder  1/1   pos 3/5  EV +1.0  8s       t+34.196s
+01:32:13.234  frame   4  ladder  1/1   pos 4/5  EV -2.0  1s       t+51.180s
+01:32:30.264  frame   5  ladder  1/1   pos 5/5  EV +2.0  15s      t+68.210s
+01:32:47.254  frame   6  ladder  2/1   pos 1/5  EV +0.0  4s       t+85.200s
+01:32:57.072  <<< DONE in 95.19s
+01:32:57.074      frames  : 6   (0 failed)
+01:32:57.075      ladders : 1 complete, 1 partial (1/5 frames)
+01:32:57.076      coverage: ~1 frames at each of the 5 exposures
+01:32:57.077  *** SOLAR FILTER BACK ON ***
+01:32:57.079  verify : ./scripts/exif-summary.sh <dir>     (checks the ladder really fired)
+01:32:57.080  offload: ./scripts/offload.sh /path/to/card
