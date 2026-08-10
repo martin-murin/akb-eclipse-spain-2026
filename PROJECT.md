@@ -49,6 +49,8 @@ python scripts/eclipse-ble.py
 
 **C2: filter OFF → press ENTER → look up.  C3+10 s: filter ON.** Nothing else.
 
+**On the day, work from `CHECKLIST.md`** — pre-flight / flight / post-flight, printable.
+
 ### Verified dress rehearsal, 95 s, read back from the card by EXIF
 
 ```
@@ -740,6 +742,7 @@ shoot *faster* than the card writes, and 1.2 s/frame is comfortably below that.
 ```
 eclipse-test/
 ├── PROJECT.md                     <- you are here: objective, findings, progress
+├── CHECKLIST.md                   <- ★ PRINT THIS: pre-flight / flight / post-flight
 ├── SHARE-eclipse-briefing.md      <- camera-agnostic briefing, safe to hand to
 │                                     colleagues on other systems (Canon etc.)
 ├── config/
