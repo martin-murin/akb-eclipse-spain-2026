@@ -30,26 +30,39 @@
 #   ./scripts/eclipse-capture.sh -i 1200         # ms between triggers
 #   ./scripts/eclipse-capture.sh -a 20:29:07     # auto-start at a clock time
 #
-# WARNING: as of 2026-08-08 triggered frames were NOT reaching the card -- see
-# PROJECT.md section 0. Verify frames persist BEFORE relying on this. Downloading
-# costs 1.3-5.4 s/frame -- NEVER during totality.
+# WHY --capture-image AND NOT --trigger-capture:
+#   libgphoto2 issue #966 (this exact camera): --trigger-capture fires the shutter
+#   but never calls ptp_getobject, so the frame is never flushed from SDRAM to the
+#   card. Measured: 69 triggers -> 0 files. --capture-image performs the flush.
+#   Verified 2026-08-10: 10 captures -> 10 files on card, ladder cycling correctly.
+#
+#   Cost: --capture-image blocks ~3.6 s/frame (3.0-7.0 s observed) vs 0.15 s for a
+#   trigger. That is the price of frames that actually exist. ~4 ladders in 75 s.
+#
+# Images stay on the card; they are NOT downloaded here. Offload afterwards.
 
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
+DOWNLOAD=1           # 1 = --capture-image-and-download (files land on the laptop
+                     #     immediately: no card reader needed, instant verification)
+                     # 0 = --capture-image (frames stay on the card only)
+                     # Both cost about the same -- the USB transfer happens either
+                     # way (see PROJECT.md). Downloading just keeps the bytes.
 DURATION=75          # NOT 85: ~5 s grace at each end of totality.
-INTERVAL_MS=1200     # must exceed the LONGEST frame in the ladder + overhead.
-                     # base 1/60 -> longest is 1 s -> 1200 ms is about right.
-                     # base 1/30 -> longest is 2 s -> use -i 2300.
+INTERVAL_MS=0        # --capture-image BLOCKS until the frame is flushed to card,
+                     # so it self-paces (~3.6 s/frame). Extra delay is normally
+                     # unwanted. Set >0 only to deliberately slow the cadence.
 START_AT=""
 NOTE="totality"
 
-while getopts "d:i:a:m:h" opt; do
+while getopts "d:i:a:m:nh" opt; do
   case $opt in
     d) DURATION="$OPTARG" ;;
     i) INTERVAL_MS="$OPTARG" ;;
     a) START_AT="$OPTARG" ;;
     m) NOTE="$OPTARG" ;;
+    n) DOWNLOAD=0 ;;
     h) sed -n '2,34p' "$0"; exit 0 ;;
     *) exit 2 ;;
   esac
@@ -57,7 +70,9 @@ done
 
 STAMP="$(date '+%Y%m%d-%H%M%S')"
 LOG="logs/capture-$STAMP.log"
+OUTDIR="captures/$STAMP"
 mkdir -p logs
+(( DOWNLOAD )) && mkdir -p "$OUTDIR"
 log()  { printf '%s  %s\n' "$(date '+%H:%M:%S.%3N')" "$*" | tee -a "$LOG"; }
 logf() { printf '%s  %s\n' "$(date '+%H:%M:%S.%3N')" "$*" >> "$LOG"; }
 get()  { gphoto2 --get-config "$1" 2>/dev/null | sed -n 's/^Current: //p'; }
@@ -107,7 +122,12 @@ PY
 mapfile -t EV_OFFSETS < <(cut -f1 <<<"$LADDER_TSV")
 mapfile -t EV_SHUTTERS < <(cut -f2 <<<"$LADDER_TSV")
 
-TOTFRAMES=$(( DURATION * 1000 / INTERVAL_MS ))
+# --capture-image costs ~3.05 s/frame (measured 2026-08-10). Use whichever is slower: the
+# command's own cost, or an explicitly requested interval.
+FRAME_MS=3050
+(( DOWNLOAD )) && FRAME_MS=3700   # download is a little slower; re-measure and tune
+(( INTERVAL_MS > FRAME_MS )) && FRAME_MS=$INTERVAL_MS
+TOTFRAMES=$(( DURATION * 1000 / FRAME_MS ))
 LADDERS=$(( TOTFRAMES / NFRAMES ))                       # complete ladders expected
 LADDERS_MAX=$(( (TOTFRAMES + NFRAMES - 1) / NFRAMES ))   # incl. a trailing partial
 (( LADDERS_MAX < 1 )) && LADDERS_MAX=1
@@ -115,7 +135,9 @@ log "ladder : $NFRAMES frames x ${STEP} EV, base $BASE"
 for i in $(seq 0 $((NFRAMES-1))); do
   logf "         pos $((i+1))/$NFRAMES   EV ${EV_OFFSETS[$i]}   -> ${EV_SHUTTERS[$i]}"
 done
-log "plan   : ${DURATION}s @ ${INTERVAL_MS}ms -> ~$LADDERS complete ladders (~$TOTFRAMES frames)"
+log "plan   : ${DURATION}s @ ~${FRAME_MS}ms/frame -> ~$LADDERS complete ladders (~$TOTFRAMES frames)"
+if (( DOWNLOAD )); then log "output : downloading to $OUTDIR/ (and card)"
+else                    log "output : card only (no download)"; fi
 
 [[ "$PROG" == "M" ]] || log "WARNING: expprogram=$PROG, not M — exposures may not be what you set"
 [[ "$MODE" == Bracketing\ S\ * ]] || log "WARNING: not 'Bracketing S ...' — every frame will use the SAME exposure"
@@ -151,7 +173,15 @@ while (( $(date +%s%3N) < END )); do
   POS=$(( (N-1) % NFRAMES ))
   LADDER=$(( (N-1) / NFRAMES + 1 ))
 
-  if gphoto2 --trigger-capture >/dev/null 2>&1; then
+  # Filename carries frame number, ladder and rung -- so the files are
+  # self-describing even before you read their EXIF.
+  FNAME=$(printf '%s/f%03d_L%02d_p%d.%%C' "$OUTDIR" "$N" "$LADDER" "$((POS+1))")
+  if (( DOWNLOAD )); then
+    CAPCMD=(gphoto2 --capture-image-and-download --filename "$FNAME")
+  else
+    CAPCMD=(gphoto2 --capture-image)
+  fi
+  if "${CAPCMD[@]}" >/dev/null 2>&1; then
     MS=$(( $(date +%s%3N) - T0 ))
     logf "$(printf 'frame %3d  ladder %2d/%-2d  pos %d/%d  EV %-5s %-7s  t+%d.%03ds' \
       "$N" "$LADDER" "$LADDERS_MAX" "$((POS+1))" "$NFRAMES" \
@@ -183,4 +213,9 @@ log "    ladders : $DONE_LADDERS complete$( (( PARTIAL )) && printf ', 1 partial
 log "    coverage: ~$DONE_LADDERS frames at each of the $NFRAMES exposures"
 log "*** SOLAR FILTER BACK ON ***"
 log "verify : ./scripts/exif-summary.sh <dir>     (checks the ladder really fired)"
-log "offload: ./scripts/offload.sh /path/to/card"
+if (( DOWNLOAD )); then
+  log "files  : $OUTDIR/  ($(ls -1 "$OUTDIR" 2>/dev/null | wc -l) downloaded)"
+  log "verify : ./scripts/exif-summary.sh $OUTDIR"
+else
+  log "offload: ./scripts/offload.sh /path/to/card"
+fi

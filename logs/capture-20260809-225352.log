@@ -1,0 +1,23 @@
+22:53:52.910  === eclipse-capture: SAVE TEST: 5 frames = 1 ladder ===
+22:53:54.015  camera : M | f/8 | ISO 400 | RAW | focus Manual | EC 0 | batt 92%
+22:53:54.016  bracket: Bracketing S 3.0 Steps 5 Pictures
+22:53:54.032  ladder : 5 frames x 3.0 EV, base 1/60
+22:53:54.033           pos 1/5   EV +0.0   -> 1/60
+22:53:54.034           pos 2/5   EV -3.0   -> 1/500
+22:53:54.035           pos 3/5   EV +3.0   -> 1/8
+22:53:54.036           pos 4/5   EV -6.0   -> 1/4000
+22:53:54.037           pos 5/5   EV +6.0   -> 1s
+22:53:54.038  plan   : 6s @ 1200ms -> ~1 complete ladders (~5 frames)
+22:53:54.041  >>> GO — 6s, target ~1 ladders
+22:53:54.176  frame   1  ladder  1/1   pos 1/5  EV +0.0  1/60     t+0.136s
+22:53:55.423  frame   2  ladder  1/1   pos 2/5  EV -3.0  1/500    t+1.382s
+22:53:56.657  frame   3  ladder  1/1   pos 3/5  EV +3.0  1/8      t+2.616s
+22:53:57.846  frame   4  ladder  1/1   pos 4/5  EV -6.0  1/4000   t+3.805s
+22:53:59.088  frame   5  ladder  1/1   pos 5/5  EV +6.0  1s       t+5.048s
+22:54:00.060  <<< DONE in 6.20s
+22:54:00.061      frames  : 5   (0 failed)
+22:54:00.063      ladders : 1 complete
+22:54:00.064      coverage: ~1 frames at each of the 5 exposures
+22:54:00.065  *** SOLAR FILTER BACK ON ***
+22:54:00.066  verify : ./scripts/exif-summary.sh <dir>     (checks the ladder really fired)
+22:54:00.067  offload: ./scripts/offload.sh /path/to/card

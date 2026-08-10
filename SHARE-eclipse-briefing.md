@@ -139,6 +139,23 @@ commands are more trustworthy for you — but **still verify by playback.**
 Look for a menu setting along the lines of *PC Remote / tethering → image save
 destination*, and make sure it includes the card, not just the host.
 
+> ### ⭐ What worked for us: Bluetooth, not USB
+>
+> Sony bodies (firmware >= 3) accept a **BLE remote protocol** that is fully
+> reverse-engineered and drivable from Linux in ~50 lines of Python (`bleak`).
+> Commands are two bytes on characteristic `0000ff01-...`:
+> `01 06` focus down, `01 09` shutter down, `01 08` shutter up, `01 07` focus up.
+>
+> Because the camera is **not** in PC Remote mode, it writes to its own card at full
+> speed and nothing crosses a cable. Better still: with drive mode = continuous
+> bracket, **holding the shutter fires the entire bracket as one burst** — for us,
+> a complete 5-frame 12 EV ladder in ~1.7 s, giving 16 ladders in 95 s versus ~5
+> tethered.
+>
+> Requires `MENU > Network > Bluetooth Rmt Ctrl` = **On** (its own menu item, off by
+> default, and a network reset turns it back off). Canon/Nikon have their own remote
+> protocols — worth checking whether yours is similarly open.
+>
 > **Strong recommendation regardless of body:** the safest capture path is a
 > **wired remote release or the in-camera intervalometer**, with the bracket armed
 > in-camera. No USB stack, no tethering mode, no save-destination question — frames

@@ -30,8 +30,15 @@ and do not break the rig down first.
 - [ ] Arrive early. **Scout the western horizon** — you need it clear down to ~4°.
 - [ ] Mount, tripod, level. Polar-align (see note below).
 - [ ] Camera on, **solar filter ON before pointing anywhere near the Sun**.
-- [ ] `./scripts/preflight.sh` — expect all green.
-- [ ] Fire 5 test frames, **check playback, count 5** (see PROJECT.md §0).
+- [ ] Tethered check: plug USB (`PC Remote`), run `./scripts/configure.sh` then
+      `./scripts/preflight.sh` — expect all green. **Then unplug the cable.**
+- [ ] `MENU → Network → Bluetooth Rmt Ctrl` → **On**  ⚠️ off by default, and
+      `Reset Network Set.` turns it back off
+- [ ] Drive mode → **`Cont. Bracket 3.0EV 5 Image`**
+- [ ] `conda activate astro && python scripts/ble-doctor.py --fire`
+      → must print **`CAMERA RESPONDED`**
+- [ ] Short trial: `python scripts/eclipse-ble.py --duration 30`,
+      then check playback for **5 groups of 5 frames**
 - [ ] Verify card free space ≥25 GB. Fresh battery. Spare battery in pocket.
 - [ ] Confirm camera **auto power-off is DISABLED**.
 
@@ -58,7 +65,8 @@ and do not break the rig down first.
       Manual, low cadence — this is not the priority.
 - [ ] **Re-check focus around 20:10.** Temperature is falling as the Sun sets and
       it drags focus with it. This is the last comfortable chance.
-- [ ] ~20:20: run `./scripts/eclipse-capture.sh`, let it sit **ARMED**.
+- [ ] ~20:20: `conda activate astro && python scripts/eclipse-ble.py`, let it sit
+      **ARMED** at the FILTER OFF prompt. Confirm USB is unplugged.
 - [ ] Watch for **shadow bands** on a white sheet in the last ~2 min before C2.
 
 ## ⚡ C2 — 20:29:02 — TOTALITY
@@ -71,13 +79,19 @@ Two actions, in this order, and nothing else:
 Then **look up.** The script has it. You will not get this back.
 
 ```
-LADDER  4/12 [========              ] frame 2/5  EV -3.0  1/500    T-51s
+BURST  7   [########                      ]   T- 53s
 ```
 
-## ⚡ C3 — 20:30:27 — totality ends
+Every burst is a complete `1/4000 · 1/500 · 1/60 · 1/8 · 1s` ladder. The **first**
+burst catches the C2 diamond ring; the **last** catches beads after C3.
 
-- [ ] **FILTER BACK ON, immediately.** Before anything else. Before looking.
-- [ ] The script stops itself ~5 s early; if it's still running, let it finish.
+## ⚡ C3 — 20:30:27 — the script keeps running
+
+- [ ] **Do NOT stop it.** It runs to C3 + 10 s on purpose, to catch the beads and
+      diamond ring on the way out.
+- [ ] **At C3 + 10 s: FILTER BACK ON**, regardless of what the script is doing.
+- [ ] The final `1s` frame after C3 will be saturated and unusable. Expected —
+      it is the price of catching the exit beads, and it costs nothing.
 
 ---
 
@@ -118,9 +132,10 @@ The sky right after sunset is a near-perfect flat panel, and it's already there.
 
 ## Before leaving
 
-- [ ] **Offload the card** — `./scripts/offload.sh /path/to/card` (card reader).
-- [ ] `./scripts/exif-summary.sh <dir>` — confirm the ladder actually fired and you
-      have ~12 frames at each of the five exposures.
+- [ ] **Offload the card** with a card reader. BLE saves to the card only —
+      there is no laptop copy.
+- [ ] `./scripts/exif-summary.sh <dir>` — confirm the ladder fired: expect
+      **~16 groups of 5**, each `1/4000 · 1/500 · 1/60 · 1/8 · 1s`.
 - [ ] **Do not format the card.** Not until the files are verified on two disks.
 
 ---
@@ -129,7 +144,7 @@ The sky right after sunset is a near-perfect flat panel, and it's already there.
 
 | Target | When | Notes |
 |---|---|---|
-| **Diamond ring / Baily's beads** | C2 and C3 | The brightest moments. The ladder's `1/4000` frame may catch them by luck — dedicating time costs corona frames, so treat as a bonus |
+| **Diamond ring / Baily's beads** | C2 and C3 | ✅ **Covered automatically.** The first burst fires at C2 and the last after C3, each spanning 12 EV in ~1.7 s |
 | **Prominences** | throughout totality | Pink/red at the limb. The `1/4000` and `1/500` frames hold them |
 | **Earthshine on the Moon** | mid-totality | Needs the longest frames — the `1s` exposure |
 | **360° horizon glow** | totality | A phone panorama. Genuinely striking, and free |

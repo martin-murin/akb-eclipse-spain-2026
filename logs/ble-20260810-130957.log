@@ -1,0 +1,25 @@
+13:09:57  connecting to 74:7A:90:0B:FE:5E
+13:09:58  connected.  ladder per burst: 1/4000 . 1/500 . 1/60 . 1/8 . 1s
+13:09:58  plan: 95s at 6s -> ~15 bursts = ~15 ladders = ~75 frames
+13:10:01  >>> GO  (95s)
+  burst 1 at t+2.8s
+  burst 2 at t+8.8s
+  burst 3 at t+14.8s
+  burst 4 at t+20.8s
+  burst 5 at t+26.8s
+  burst 6 at t+32.8s
+  burst 7 at t+38.8s
+  burst 8 at t+44.8s
+  burst 9 at t+50.8s
+  burst 10 at t+56.8s
+  burst 11 at t+62.8s
+  burst 12 at t+68.8s
+  burst 13 at t+74.8s
+  burst 14 at t+80.8s
+  burst 15 at t+86.8s
+  burst 16 at t+92.8s
+13:11:37  <<< DONE in 96.0s
+13:11:37      bursts sent : 16  (0 failed)
+13:11:37      expected    : ~80 frames on the card
+13:11:37      (status notifications undercount bursts -- trust the card)
+13:11:37  log: logs/ble-20260810-130957.log

@@ -2,30 +2,17 @@
 
 Ordered by value. Do them in order; each unblocks the next.
 
-## T-4 — BLOCKER FIRST: make frames actually persist
+## ✅ RESOLVED — capture path settled 2026-08-10
 
-**~100 triggered frames vanished on 2026-08-08.** Nothing below matters until this
-is fixed and verified. See PROJECT.md section 0.
+The frames-not-saving blocker is closed. Root cause was libgphoto2 #966
+(`--trigger-capture` never flushes SDRAM to card). Two working paths now:
 
-Card is confirmed present and working (Kingston 128 GB UHS-II V60; the camera
-shoots to it fine standalone). The failure is specific to USB-triggered capture.
+| | ladders in 75-95 s | status |
+|---|---|---|
+| **Bluetooth** `scripts/eclipse-ble.py` | **16** | ★ primary, verified by EXIF |
+| Tethered `scripts/eclipse-capture.sh` | ~5 | fallback, verified |
 
-1. **Unplug the USB cable.** Sony locks PC Remote Settings while actively tethered
-   — that is the likeliest reason the menu item is greyed out.
-2. With USB disconnected: **Setup -> USB -> USB Connection -> `PC Remote`**, then
-   **PC Remote Settings -> Still Img. Save Dest. -> `Camera Only`**. It should now
-   be editable. Also confirm "Release without Card" is DISABLED.
-3. Reconnect USB and confirm the setting stuck.
-4. `for i in 1 2 3 4 5; do gphoto2 --trigger-capture; done`
-5. **Look at the camera's playback and COUNT.** Five new frames, or it is still
-   broken. This is the only test that settles it — do not infer it from
-   `--storage-info`, which has been misleading twice.
-6. Only then re-run the 85 s stress test and count what persisted.
-
-**Do not spend more than one session on this.** The standalone path (wired remote
-release / in-camera intervalometer) is already proven to write to the card, and the
-laptop contributes nothing during totality except a trigger every 1.2 s.
-See PROJECT.md section 0.
+See `docs/options-comparison.md` for everything tested and rejected.
 
 ## T-4 (also) — Bench: unblock the dials
 

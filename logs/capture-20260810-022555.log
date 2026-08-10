@@ -1,0 +1,69 @@
+02:25:55.684  === eclipse-capture: stub: download mode ===
+02:25:55.707  camera : M | f/8 | ISO 400 | RAW | focus Manual | EC 0 | batt 91%
+02:25:55.708  bracket: Bracketing S 3.0 Steps 5 Pictures
+02:25:55.723  ladder : 5 frames x 3.0 EV, base 1/60
+02:25:55.726           pos 1/5   EV +0.0   -> 1/60
+02:25:55.728           pos 2/5   EV -3.0   -> 1/500
+02:25:55.729           pos 3/5   EV +3.0   -> 1/8
+02:25:55.730           pos 4/5   EV -6.0   -> 1/4000
+02:25:55.730           pos 5/5   EV +6.0   -> 1s
+02:25:55.732  plan   : 20s @ ~3700ms/frame -> ~1 complete ladders (~5 frames)
+02:25:55.733  output : downloading to captures/20260810-022555/ (and card)
+02:25:55.737  >>> GO — 20s, target ~1 ladders
+02:25:56.146  frame   1  ladder  1/1   pos 1/5  EV +0.0  1/60     t+0.408s
+02:25:56.563  frame   2  ladder  1/1   pos 2/5  EV -3.0  1/500    t+0.824s
+02:25:56.977  frame   3  ladder  1/1   pos 3/5  EV +3.0  1/8      t+1.240s
+02:25:57.391  frame   4  ladder  1/1   pos 4/5  EV -6.0  1/4000   t+1.653s
+02:25:57.805  frame   5  ladder  1/1   pos 5/5  EV +6.0  1s       t+2.067s
+02:25:58.219  frame   6  ladder  2/1   pos 1/5  EV +0.0  1/60     t+2.482s
+02:25:58.638  frame   7  ladder  2/1   pos 2/5  EV -3.0  1/500    t+2.900s
+02:25:59.057  frame   8  ladder  2/1   pos 3/5  EV +3.0  1/8      t+3.319s
+02:25:59.474  frame   9  ladder  2/1   pos 4/5  EV -6.0  1/4000   t+3.737s
+02:25:59.888  frame  10  ladder  2/1   pos 5/5  EV +6.0  1s       t+4.151s
+02:26:00.302  frame  11  ladder  3/1   pos 1/5  EV +0.0  1/60     t+4.565s
+02:26:00.716  frame  12  ladder  3/1   pos 2/5  EV -3.0  1/500    t+4.978s
+02:26:01.129  frame  13  ladder  3/1   pos 3/5  EV +3.0  1/8      t+5.391s
+02:26:01.544  frame  14  ladder  3/1   pos 4/5  EV -6.0  1/4000   t+5.806s
+02:26:01.957  frame  15  ladder  3/1   pos 5/5  EV +6.0  1s       t+6.220s
+02:26:02.372  frame  16  ladder  4/1   pos 1/5  EV +0.0  1/60     t+6.634s
+02:26:02.791  frame  17  ladder  4/1   pos 2/5  EV -3.0  1/500    t+7.053s
+02:26:03.205  frame  18  ladder  4/1   pos 3/5  EV +3.0  1/8      t+7.467s
+02:26:03.619  frame  19  ladder  4/1   pos 4/5  EV -6.0  1/4000   t+7.881s
+02:26:04.035  frame  20  ladder  4/1   pos 5/5  EV +6.0  1s       t+8.298s
+02:26:04.449  frame  21  ladder  5/1   pos 1/5  EV +0.0  1/60     t+8.711s
+02:26:04.864  frame  22  ladder  5/1   pos 2/5  EV -3.0  1/500    t+9.126s
+02:26:05.279  frame  23  ladder  5/1   pos 3/5  EV +3.0  1/8      t+9.541s
+02:26:05.698  frame  24  ladder  5/1   pos 4/5  EV -6.0  1/4000   t+9.959s
+02:26:06.111  frame  25  ladder  5/1   pos 5/5  EV +6.0  1s       t+10.374s
+02:26:06.527  frame  26  ladder  6/1   pos 1/5  EV +0.0  1/60     t+10.789s
+02:26:06.942  frame  27  ladder  6/1   pos 2/5  EV -3.0  1/500    t+11.204s
+02:26:07.358  frame  28  ladder  6/1   pos 3/5  EV +3.0  1/8      t+11.621s
+02:26:07.772  frame  29  ladder  6/1   pos 4/5  EV -6.0  1/4000   t+12.035s
+02:26:08.187  frame  30  ladder  6/1   pos 5/5  EV +6.0  1s       t+12.449s
+02:26:08.602  frame  31  ladder  7/1   pos 1/5  EV +0.0  1/60     t+12.865s
+02:26:09.017  frame  32  ladder  7/1   pos 2/5  EV -3.0  1/500    t+13.280s
+02:26:09.433  frame  33  ladder  7/1   pos 3/5  EV +3.0  1/8      t+13.695s
+02:26:09.850  frame  34  ladder  7/1   pos 4/5  EV -6.0  1/4000   t+14.113s
+02:26:10.264  frame  35  ladder  7/1   pos 5/5  EV +6.0  1s       t+14.527s
+02:26:10.678  frame  36  ladder  8/1   pos 1/5  EV +0.0  1/60     t+14.941s
+02:26:11.093  frame  37  ladder  8/1   pos 2/5  EV -3.0  1/500    t+15.355s
+02:26:11.507  frame  38  ladder  8/1   pos 3/5  EV +3.0  1/8      t+15.769s
+02:26:11.920  frame  39  ladder  8/1   pos 4/5  EV -6.0  1/4000   t+16.182s
+02:26:12.333  frame  40  ladder  8/1   pos 5/5  EV +6.0  1s       t+16.595s
+02:26:12.752  frame  41  ladder  9/1   pos 1/5  EV +0.0  1/60     t+17.015s
+02:26:13.169  frame  42  ladder  9/1   pos 2/5  EV -3.0  1/500    t+17.432s
+02:26:13.583  frame  43  ladder  9/1   pos 3/5  EV +3.0  1/8      t+17.846s
+02:26:13.998  frame  44  ladder  9/1   pos 4/5  EV -6.0  1/4000   t+18.261s
+02:26:14.412  frame  45  ladder  9/1   pos 5/5  EV +6.0  1s       t+18.675s
+02:26:14.826  frame  46  ladder 10/1   pos 1/5  EV +0.0  1/60     t+19.088s
+02:26:15.240  frame  47  ladder 10/1   pos 2/5  EV -3.0  1/500    t+19.502s
+02:26:15.654  frame  48  ladder 10/1   pos 3/5  EV +3.0  1/8      t+19.916s
+02:26:16.069  frame  49  ladder 10/1   pos 4/5  EV -6.0  1/4000   t+20.331s
+02:26:16.077  <<< DONE in 20.340s
+02:26:16.079      frames  : 49   (0 failed)
+02:26:16.080      ladders : 9 complete, 1 partial (4/5 frames)
+02:26:16.081      coverage: ~9 frames at each of the 5 exposures
+02:26:16.082  *** SOLAR FILTER BACK ON ***
+02:26:16.084  verify : ./scripts/exif-summary.sh <dir>     (checks the ladder really fired)
+02:26:16.086  files  : captures/20260810-022555/  (49 downloaded)
+02:26:16.088  verify : ./scripts/exif-summary.sh captures/20260810-022555

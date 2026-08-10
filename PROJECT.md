@@ -1,8 +1,8 @@
 # Eclipse 2026 — Automated Corona HDR Capture
 
 **Target event:** Total solar eclipse, **12 August 2026**, Ebro valley (Zaragoza)
-**Status as of 2026-08-09:** 🔴 **3 DAYS OUT** — blocked, see §0
-**Rig:** Tethered to laptop, Sony A7R III + Tamron 150-500 mm on tracked EQ mount
+**Status as of 2026-08-10:** 🟢 **2 DAYS OUT** — capture system verified; sunset rehearsal outstanding
+**Rig:** Sony A7R III + Tamron 150-500 mm on tracked EQ mount, **triggered over Bluetooth**
 **Objective:** Fully automated bracketed HDR capture of the solar corona during
 totality, on a tracked EQ mount, with zero manual intervention between C2 and C3.
 Frames are merged in post into a single high-dynamic-range corona image.
@@ -40,95 +40,211 @@ is still set up for last night's long-exposure test:
 
 ---
 
-## ⚠️ 0. OPEN BLOCKER — triggered frames are NOT being saved
+## ✅ THE PLAN — Bluetooth, verified end-to-end 2026-08-10
 
-**Discovered 2026-08-08, 4 days out. This breaks the current architecture until fixed.**
-
-~100 frames were fired with `--trigger-capture` across today's bench and the 85 s
-stress run. **None of them exist.** Not on the SD card (nothing in the camera's
-playback), and not on disk — only the 13 frames that were *explicitly downloaded*
-via `--capture-image-and-download` survive.
-
-**What this means:** `--trigger-capture` is putting frames in camera SDRAM, and
-they are discarded when not downloaded. The plan's central assumption — *"trigger
-only during totality, the frames are safe on the card"* — **is false as currently
-configured.**
-
-### ❌ RULED OUT: "no SD card"
-
-I hypothesised the card was missing. **It is not.** Confirmed by the user:
-
-- **Kingston 128 GB SDXC UHS-II V60, 280 MB/s** is inserted.
-- The camera **shoots to that card normally when used standalone**, and those
-  frames appear in playback.
-
-So the card works, the slot works, and writing works — **the failure is specific to
-capture triggered over USB in PC Remote mode.**
-
-> **Two wrong hypotheses in a row on this same question.** First I explained the
-> empty `--storage-info` as "PC Remote doesn't expose storage" (a guess), then as
-> "there is no card" (wrong). The honest position: **empty storage-info tells us
-> nothing either way**, and I should have driven straight to the one decisive test
-> — fire triggers, then look at playback — instead of reasoning from indirect
-> evidence. That test is now step 1 of the plan.
-
-**What is actually established:**
-
-| | Status |
-|---|---|
-| Card present, fast, and writable standalone | ✅ confirmed |
-| `--capture-image-and-download` persists frames | ✅ confirmed (13 files on disk) |
-| `--trigger-capture` persists frames to card | ❌ **confirmed BROKEN** (~100 lost) |
-| Card visible over PTP | ❌ never, in any configuration |
-
-### The remaining suspect: the PC Remote menu setting
-
-Sony bodies have, in the camera menu:
-
-```
-MENU -> Setup -> USB -> PC Remote Settings -> Still Img. Save Dest.
-        options:  PC Only  |  PC+Camera  |  Camera Only
+```bash
+cd ~/astro/eclipse-test && conda activate astro
+python scripts/eclipse-ble.py
 ```
 
-If this is on **`PC Only`**, the card is never written while tethered — which
-matches the evidence exactly: explicit downloads work, triggered frames vanish.
+**C2: filter OFF → press ENTER → look up.  C3+10 s: filter ON.** Nothing else.
 
-**gphoto2's `capturetarget=card+sdram` does NOT override this.** It only tells
-gphoto2 where to look; the camera's own PC Remote setting decides what gets
-written. That is why the setting read back as correct while frames still vanished.
+### Verified dress rehearsal, 95 s, read back from the card by EXIF
 
-### Fix, in priority order
+```
+16 bursts · 80 frames · 0 short bursts
+every burst:  1/4000 · 1/500 · 1/60 · 1/8 · 1s
+spacing:      5-7 s, no drift across the full run
+```
 
-1. **Set `Still Img. Save Dest.` to `Camera Only` (or `PC+Camera`).**
-   Then re-verify: fire 5 triggers, and check the camera's playback shows 5 new
-   frames. **Do not proceed until you have seen them there.**
-2. If that setting doesn't exist or doesn't help, **check a card is actually
-   inserted and that "Release without Card" is DISABLED** — with it enabled the
-   camera will happily shoot into the void.
-3. Re-run the 85 s stress test and confirm the frame count on the card.
+### Why one press per ladder works
 
-### 🟢 PROMOTED TO PRIMARY PLAN: drop the laptop from the critical path
+Drive mode **`Cont. Bracket 3.0EV × 5`**. Holding the shutter over BLE for **2.5 s**
+fires the **entire 5-frame ladder** in ~1.7 s. So each burst is a complete 12 EV HDR
+set — no ladder position to track, no settings changed during totality, nothing to
+touch on the camera. The first burst catches the C2 diamond ring, the last catches
+C3 beads on the way out.
 
-**This is no longer a fallback — it is the safer default, and it is the only path
-we have actually PROVEN writes frames to the card.**
+| setting | value | why (all measured) |
+|---|---|---|
+| `--duration` | 95 s | C2 → C3 + 10 s |
+| `--hold` | 2.5 s | 0.6 s truncated the burst, dropping the `1s` rung |
+| `--cadence` | 6 s | 5 × 85 MB = 425 MB to write at ~87 MB/s |
 
-The user confirmed the camera **shoots to the card normally when used standalone**.
-That is the one capture path with evidence behind it. The tethered path has ~100
-lost frames against it. **The exposure ladder is entirely in-camera** — the
-laptop contributes nothing during totality except a trigger every 1.2 s. A **wired
-remote release** (or the camera's own intervalometer) does the identical job with:
+### Camera state required
 
-- no USB stack, no PC Remote mode, and therefore none of this save-destination problem
-- no risk of a USB disconnect mid-totality
-- frames written to the card the ordinary way, exactly like any normal shoot
+`M` mode · `Cont. Bracket 3.0EV × 5` · base `1/60` · ISO 400 · f/8 · RAW ·
+manual focus · **`Bluetooth Rmt Ctrl` = On** · card in · **USB unplugged**
 
-What you lose: the live ladder display, the timing log, and remote focus assist.
-Those are genuinely useful for *setup and rehearsal* — but during the 85 seconds
-themselves, the laptop is a dependency, not an asset.
+> ⚠️ **`Bluetooth Rmt Ctrl` is under `MENU → Network` as its own item**, not inside
+> `Bluetooth Settings`. It is **Off by default and `Reset Network Set.` turns it back
+> Off** — that single setting silently broke everything for a full session. Check it
+> every time.
 
-**Recommendation: rehearse both. Use tethered for setup and focus, then decide.**
-If the save-destination fix works cleanly, tethered is fine. If it is at all
-flaky, take the laptop out of the critical path.
+### Fallback: tethered
+
+`./scripts/eclipse-capture.sh` — `--capture-image-and-download` over USB, ~5 ladders
+instead of 16, but files land on the laptop as well as the card. Fully tested. Use it
+if Bluetooth will not connect on the day.
+
+---
+
+## 🟢 0b. USB path (fallback) — use `--capture-image`, not `--trigger-capture`
+
+**Fixed and verified 2026-08-10.** `scripts/eclipse-capture.sh` now calls
+`--capture-image`. Proof, read off the card directly:
+
+```
+DSC05303  1/60     DSC05308  1/60
+DSC05304  1/500    DSC05309  1/500
+DSC05305  1/8      DSC05310  1/8
+DSC05306  1/4000   DSC05311  1/4000
+DSC05307  1s       DSC05312  1s
+10 captures -> 10 files on card, 2 complete ladders, all 5 rungs
+```
+
+**Cost: ~3.6 s/frame** (3.0–7.0 s observed) versus 0.15 s for a trigger →
+**~4 complete ladders in 75 s** instead of 12. That is the price of frames that
+exist. `--capture-image` blocks until the flush completes, so it self-paces;
+`INTERVAL_MS` now defaults to 0.
+
+**Also ruled out: the camera's built-in Interval Shoot Func.** (firmware 3.0) is
+**mutually exclusive with bracket drive mode** — the camera refuses with *"not
+available: interval shooting"*. It would give 12 ladders but destroy the ladder
+itself. An *external* wired timer remote does not have this problem: it presses
+the physical shutter, so the drive mode stays on `BRK S`.
+
+### ❌ Ruled out: newer libgphoto2 (built and tested 2026-08-10)
+
+Built **libgphoto2 2.5.34** (3 releases newer than the system's 2.5.31) from source
+into an isolated prefix at `~/opt/gphoto-local`. **No system packages touched** —
+run via `~/opt/gphoto-local/gp234`, a wrapper that sets `LD_LIBRARY_PATH`,
+`CAMLIBS`, `IOLIBS` for that process only.
+
+Motivation was sound: 2.5.32 imported Sony's *officially documented* protocol, and
+issue #966 is now closed.
+
+| | 2.5.31 (system) | 2.5.34 (local build) |
+|---|---|---|
+| `--capture-image` | 3.05 s | **3.0–6.0 s** — no better |
+| `--trigger-capture` | 0.15 s, saves nothing | 0.06–0.12 s, **still jams the camera** |
+| Reported filename | `/capt0000.arw` | `/capt_DSC05342.ARW` ← *does* track the real name |
+| `--storage-info` | empty | still empty |
+
+**Verdict: not fixed.** After 6 `--trigger-capture` calls the next `--capture-image`
+returned `ERROR: Could not capture` — the camera was left unresponsive, exactly the
+#966 symptom. It recovered only on a second attempt.
+
+**`apt` is also a dead end:** Ubuntu 24.04 LTS is frozen at 2.5.31 — `apt-cache
+policy` shows the candidate equals the installed version. There is no newer package.
+
+Build notes, if ever revisited: needs libusb (built locally), libltdl header staged
+from the libtool tarball, and `CFLAGS=-Dlibiconv_open=iconv_open` to work around a
+misdetected iconv. `--with-camlibs=ptp2` keeps the build to ~2 minutes.
+
+### ❌ Ruled out: overriding the capture target (tested 2026-08-10)
+
+Tried, because it looks like it should help. It cannot:
+
+| Control | Values offered | State |
+|---|---|---|
+| gphoto2 `capturetarget` | `sdram`, `card+sdram` | already **`card+sdram`** — no "card only" exists |
+| camera PTP `0xd222` | `1`, `17` | already **`17`**; writes are ignored, stays 17 |
+
+**Both are already set to include the card, and neither can be changed further.**
+
+More fundamentally, this is the wrong axis. **Capture target says *where* the camera
+puts the image. The bug is about *completion*.** `--trigger-capture` never issues
+`ptp_getobject`, so the transaction is never finished and the camera never finalises
+the write — regardless of what destination is configured. It is a client-side
+omission in libgphoto2, not a camera-side destination question.
+
+Proof it is not a destination problem: `--capture-image` writes to the card
+perfectly with these exact same target settings.
+
+### Original diagnosis (kept for the record)
+
+## 🔴 0b. Why `--trigger-capture` failed
+
+**Settled 2026-08-09 by reading the card directly** (camera switched to Mass
+Storage, card mounted, all 196 files scanned by EXIF). No more inference.
+
+| Laptop time | What ran | Triggers | Files on card |
+|---|---|---:|---:|
+| 20:19:35 | free-run trigger test | 73 | **0** |
+| 20:21:08 | paced trigger test | 5 | **0** |
+| 20:49 | bracket-check — capture **+ DOWNLOAD** | 6 | **12** ✅ (RAW+JPG) |
+| 21:20:33 | **85 s stress run** — trigger-capture | 69 | **0** |
+| 22:36 | method A/B/C test | 7 | 2 |
+| 01:19–01:40 | night tests — capture **+ DOWNLOAD** | ~11 | **22** ✅ |
+| 22:53:54 | save test via script — trigger-capture | 5 | **1** |
+
+**The pattern is unambiguous:**
+- `--capture-image-and-download` → **always lands on the card.**
+- `--trigger-capture` → **essentially never does.** 69 triggers, zero files.
+
+### Why the earlier reasoning failed
+
+Sony's help guide says you cannot release the shutter with `PC+Camera` selected and
+no card inserted. Our shutter released, so I concluded a card was present *and that
+frames were therefore reaching it*. **The second half does not follow.** Card
+present → shutter releases. That says nothing about whether a given PTP capture
+path commits the frame to storage. I turned a valid premise into an invalid
+conclusion and called the blocker resolved when it wasn't.
+
+**The settings were never the problem.** `Still Img. Save Dest. = PC+Camera` is
+correct and is the only sensible option (there is no "Camera Only" on this body).
+The problem is the *capture method*.
+
+### ⭐ ROOT CAUSE — known libgphoto2 bug, this exact camera
+
+**libgphoto2 issue #966** ("Sony A7rIII ptp --trigger-capture leaves camera writing
+to memory card forever"):
+
+> *"The issue stems from the `ptp_getobject` function called within
+> `camera_wait_for_event`. This function is necessary to flush the image from the
+> camera's SDRAM to the memory card, but `--trigger-capture` doesn't invoke it,
+> leaving images stuck in the buffer."*
+
+`--trigger-capture` fires the shutter but **never completes the transaction that
+commits the frame to storage.** The frame sits in SDRAM and is overwritten by the
+next one. Nothing to do with settings, the card, or PC Remote configuration.
+
+**This also subsumes Finding 8.** The report notes the camera *"becomes unresponsive
+to subsequent commands... subsequent capture attempts fail silently without
+triggering new exposures."* Our 73-triggers-in-12-s result was not "over-firing" —
+**the first trigger jammed the camera and every later one was a no-op.** One cause,
+two symptoms.
+
+It also explains the single anomaly in our data: the one run of
+`--trigger-capture --wait-event=8s` DID leave files on the card. That was the flush.
+
+**Documented workarounds:**
+1. `--trigger-capture --wait-event=FILEADDED` — reported as "equally slow"
+2. **`--capture-image`** — forces the flush via `ptp_getobject` ← most promising
+3. Continuous mode + `--bulb`
+
+### Consequence: the architecture must change
+
+`eclipse-capture.sh` as written **would have produced almost nothing on eclipse
+day.** Options, in order of preference:
+
+1. **🟢 Wired remote release / in-camera intervalometer — RECOMMENDED.**
+   Pressing the camera's own shutter writes to the card the ordinary way; the 173
+   older files on this card are proof. Bracket is armed in-camera, so the ladder
+   still works exactly as designed. **No USB in the critical path at all.**
+2. **🟡 `--capture-image-and-download`** — proven to persist, but costs
+   **1.3–5.4 s per frame**. At ~3.5 s average that is ~17 s per 5-frame ladder →
+   only **~4 ladders in 75 s** instead of 12. Usable as a backup, not a plan.
+3. **🟢 `--capture-image`** (no download) — **now the leading USB candidate.** It
+   invokes the `ptp_getobject` flush that `--trigger-capture` skips, so it should
+   commit to card without paying the download cost. **Needs timing:** if a frame
+   costs ≲1.2 s the tethered plan survives intact; if it costs 3 s+, we get ~4
+   ladders instead of 12 and the wired release wins.
+
+**Test protocol now that we can count reliably:** note the highest `DSC#####` on the
+card → switch to PC Remote → fire N frames by one method → switch to Mass Storage →
+recount. Slow, but it is the only method that has ever given a straight answer.
 
 ---
 
@@ -633,6 +749,10 @@ eclipse-test/
 │   ├── gphoto2-all-config.txt     <- raw `--list-all-config` dump (generated)
 │   └── settable-params.tsv        <- parsed, machine-readable (generated)
 ├── scripts/
+│   ├── eclipse-ble.py             <- ★ THE capture script (Bluetooth, one ENTER)
+│   ├── ble-doctor.py              <- 4-layer BLE health check (--fire to test)
+│   ├── ble-pair.py                <- guided pairing
+│   ├── exposure-calc.py           <- ladder vs corona-feature coverage
 │   ├── dump-camera-config.sh      <- regenerate reference/ from the live camera
 │   ├── configure.sh               <- apply eclipse config (verify + retry)
 │   ├── preflight.sh               <- go/no-go check, incl. manual checklist
@@ -646,6 +766,9 @@ eclipse-test/
 │   ├── raw/                       <- ARW
 │   └── jpeg/                      <- JPEG
 ├── docs/
+│   ├── ble-setup.md               <- Bluetooth pairing + the 4-layer diagnostic
+│   ├── gphoto2-sony-findings.md   <- rigorous technical report on the PTP bug
+│   ├── options-comparison.md      <- every capture method tested + why we chose
 │   ├── eclipse-day-runsheet.md    <- THE day: timeline + darks/flats/bias. PRINT IT
 │   ├── exposure-ladder.md         <- the ladder in plain English, no bash
 │   ├── test-plan.md               <- the rehearsal checklist
