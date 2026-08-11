@@ -1,0 +1,3 @@
+16:23:45.535  === exp3-capture: exp3-totality ===
+16:23:45.661  camera : Nikon Z50 on usb:001,007   (1 camera(s) on this host)
+16:23:45.849  FATAL: capturetarget='', must be 'Memory card' — frames would be lost

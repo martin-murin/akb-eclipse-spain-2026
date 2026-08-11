@@ -1,0 +1,16 @@
+16:15:08.496  === exp3-capture: exp3-totality ===
+16:15:08.702  camera : Nikon Z50 on usb:001,006   (1 camera(s) on this host)
+16:15:09.386  target : Memory card
+16:15:11.376  config : M | f/5.6 | ISO 200 | NEF+Normal | focus Manual | EC 0 | batt 100% | Single Shot
+16:15:11.395  ladder : corona-weighted — 3 full ladders (open / max / close) + ~19 fast passes
+16:15:11.415           full = 7 steps, 7790ms   fast = steps 1-4, 2930ms
+16:15:11.434           est. 97 frames in 80s
+16:15:11.457           step 1  1/2000  0.0005s   inner corona         670ms  [fast]
+16:15:11.478           step 2  1/500   0.0020s   mid corona           750ms  [fast]
+16:15:11.498           step 3  1/125   0.0080s   outer corona         800ms  [fast]
+16:15:11.519           step 4  1/30    0.0333s   stars/planets        710ms  [fast]
+16:15:11.539           step 5  1/8     0.1250s   horizon+sky          820ms
+16:15:11.559           step 6  1/2     0.5000s   landscape shadow    1280ms
+16:15:11.579           step 7  2s      2.0000s   deep foreground     2760ms
+16:15:11.596  output : card only, no download  (offload afterwards)
+16:15:11.615  --- dry run, nothing fired ---

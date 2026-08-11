@@ -1,0 +1,49 @@
+16:12:12.378  === exp3-capture: bench validation ===
+16:12:12.502  camera : Nikon Z50 on usb:001,006   (1 camera(s) on this host)
+16:12:13.089  target : Memory card
+16:12:14.292  config : M | f/5.6 | ISO 200 | NEF+Normal | focus Manual | EC 0 | batt 100% | Single Shot
+16:12:14.300  ladder : corona-weighted — 3 full ladders (open / max / close) + ~0 fast passes
+16:12:14.307           full = 7 steps, 7790ms   fast = steps 1-4, 2930ms
+16:12:14.315           est. 21 frames in 25s
+16:12:14.324           step 1  1/2000  0.0005s   inner corona         670ms  [fast]
+16:12:14.332           step 2  1/500   0.0020s   mid corona           750ms  [fast]
+16:12:14.340           step 3  1/125   0.0080s   outer corona         800ms  [fast]
+16:12:14.348           step 4  1/30    0.0333s   stars/planets        710ms  [fast]
+16:12:14.357           step 5  1/8     0.1250s   horizon+sky          820ms
+16:12:14.364           step 6  1/2     0.5000s   landscape shadow    1280ms
+16:12:14.373           step 7  2s      2.0000s   deep foreground     2760ms
+16:12:14.382  output : card only, no download  (offload afterwards)
+16:12:14.399  >>> GO — 25s window
+16:12:15.851  frame   1  FULL step 1/7  1/2000  inner corona       t+1.453s
+16:12:16.511  frame   2  FULL step 2/7  1/500   mid corona         t+2.112s
+16:12:17.291  frame   3  FULL step 3/7  1/125   outer corona       t+2.894s
+16:12:18.051  frame   4  FULL step 4/7  1/30    stars/planets      t+3.653s
+16:12:19.109  frame   5  FULL step 5/7  1/8     horizon+sky        t+4.709s
+16:12:20.242  frame   6  FULL step 6/7  1/2     landscape shadow   t+5.844s
+16:12:23.213  frame   7  FULL step 7/7  2s      deep foreground    t+8.814s
+16:12:23.911  frame   8  fast step 1/7  1/2000  inner corona       t+9.514s
+16:12:24.693  frame   9  fast step 2/7  1/500   mid corona         t+10.294s
+16:12:25.611  frame  10  fast step 3/7  1/125   outer corona       t+11.213s
+16:12:26.266  frame  11  fast step 4/7  1/30    stars/planets      t+11.868s
+16:12:27.033  frame  12  fast step 1/7  1/2000  inner corona       t+12.635s
+16:12:27.815  frame  13  fast step 2/7  1/500   mid corona         t+13.417s
+16:12:28.577  frame  14  fast step 3/7  1/125   outer corona       t+14.180s
+16:12:29.336  frame  15  fast step 4/7  1/30    stars/planets      t+14.939s
+16:12:30.124  frame  16  fast step 1/7  1/2000  inner corona       t+15.726s
+16:12:30.881  frame  17  fast step 2/7  1/500   mid corona         t+16.483s
+16:12:31.838  frame  18  fast step 3/7  1/125   outer corona       t+17.440s
+16:12:32.480  frame  19  fast step 4/7  1/30    stars/planets      t+18.083s
+16:12:33.456  frame  20  FULL step 1/7  1/2000  inner corona       t+19.058s
+16:12:34.110  frame  21  FULL step 2/7  1/500   mid corona         t+19.711s
+16:12:34.867  frame  22  FULL step 3/7  1/125   outer corona       t+20.469s
+16:12:35.623  frame  23  FULL step 4/7  1/30    stars/planets      t+21.225s
+16:12:36.596  frame  24  FULL step 5/7  1/8     horizon+sky        t+22.197s
+16:12:37.865  frame  25  FULL step 6/7  1/2     landscape shadow   t+23.467s
+16:12:40.620  frame  26  FULL step 7/7  2s      deep foreground    t+26.223s
+16:12:40.649  <<< DONE in 26.252s
+16:12:40.655      frames      : 26   (0 failed)
+16:12:40.662      full ladders: 2   (complete 7-step HDR sets, mergeable)
+16:12:40.669      fast passes : 3   (12 corona frames)
+16:12:40.675      on card     : verify the count before you strike the rig
+16:12:40.682  verify : gphoto2 --port usb:001,006 --folder /store_00010001/DCIM/<ROLL> --list-files | wc -l
+16:12:40.689  log    : logs/exp3-20260810-161212.log

@@ -1,0 +1,22 @@
+16:23:44.071  === exp3-capture: exp3-totality ===
+16:23:44.198  camera : Nikon Z50 on usb:001,007   (1 camera(s) on this host)
+16:23:44.500  target : Memory card
+16:23:45.358  config :  |  | ISO  |  | focus  | EC  | batt  | Single Shot
+16:23:45.366  WARNING: expprogram=, not M — exposures will not be what you set
+16:23:45.374  WARNING: aperture , brochure specifies f/5.6
+16:23:45.381  WARNING: ISO , brochure specifies 200
+16:23:45.389  WARNING: exposure compensation , should be 0
+16:23:45.398  WARNING: focus mode '' — set MF on the body and tape the ring (cannot be set over USB)
+16:23:45.406  WARNING: image quality '' — brochure specifies RAW
+16:23:45.414  ^^^ fix the above before firing, or expect an unusable set
+16:23:45.423  ladder : LITERAL brochure loop — 10 complete ladders x 7 steps
+16:23:45.431  plan   : 70 frames, est. 77.9s  (budget 85s totality)
+16:23:45.441           step 1  1/2000  0.0005s   inner corona         670ms  [fast]
+16:23:45.449           step 2  1/500   0.0020s   mid corona           750ms  [fast]
+16:23:45.457           step 3  1/125   0.0080s   outer corona         800ms  [fast]
+16:23:45.466           step 4  1/30    0.0333s   stars/planets        710ms  [fast]
+16:23:45.474           step 5  1/8     0.1250s   horizon+sky          820ms
+16:23:45.482           step 6  1/2     0.5000s   landscape shadow    1280ms
+16:23:45.490           step 7  2s      2.0000s   deep foreground     2760ms
+16:23:45.497  output : card only, no download  (offload afterwards)
+16:23:45.505  --- dry run, nothing fired ---

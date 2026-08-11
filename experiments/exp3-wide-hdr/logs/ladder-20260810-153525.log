@@ -1,0 +1,29 @@
+=== Exp3 ladder test  2026-08-10T15:35:25+02:00 ===
+passes=3
+files on card before: 330
+
+pass 1  step 1  1/2000  (0.0005s)  rc=0  1.35s
+pass 1  step 2  1/500   (0.0020s)  rc=0  0.65s
+pass 1  step 3  1/125   (0.0080s)  rc=0  0.83s
+pass 1  step 4  1/30    (0.0333s)  rc=0  0.71s
+pass 1  step 5  1/8     (0.1250s)  rc=0  0.80s
+pass 1  step 6  1/2     (0.5000s)  rc=0  1.30s
+pass 1  step 7  2s      (2.0000s)  rc=0  2.76s
+pass 2  step 1  1/2000  (0.0005s)  rc=0  0.68s
+pass 2  step 2  1/500   (0.0020s)  rc=0  0.80s
+pass 2  step 3  1/125   (0.0080s)  rc=0  0.84s
+pass 2  step 4  1/30    (0.0333s)  rc=0  0.69s
+pass 2  step 5  1/8     (0.1250s)  rc=0  0.82s
+pass 2  step 6  1/2     (0.5000s)  rc=0  1.28s
+pass 2  step 7  2s      (2.0000s)  rc=0  2.89s
+pass 3  step 1  1/2000  (0.0005s)  rc=0  0.67s
+pass 3  step 2  1/500   (0.0020s)  rc=0  0.75s
+pass 3  step 3  1/125   (0.0080s)  rc=0  0.79s
+pass 3  step 4  1/30    (0.0333s)  rc=0  0.73s
+pass 3  step 5  1/8     (0.1250s)  rc=0  0.99s
+pass 3  step 6  1/2     (0.5000s)  rc=0  1.28s
+pass 3  step 7  2s      (2.0000s)  rc=0  2.75s
+
+total: 24.64s for 21 frames  =>  1.17s/frame
+files on card after:  372   (delta 42)
+expected delta: 21 frames x files-per-shot (2 if NEF+JPEG, 1 if NEF only)

@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# Interactive totality capture for Experiment 3 (Nikon Z50, wide-angle HDR).
+# Walks through connection, settings, focus and a test shot before arming,
+# then fires a fixed, pre-counted sequence -- no clock controls the loop.
+#
+# Usage: run/eclipse
+
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+MODEL="Nikon Z50"
+
+# Exposure ladder (brochure Exp 3, p. 56-59), fastest to slowest.
+LABEL=(1/2000  1/500   1/125   1/30    1/8     1/2     2s)
+VALUE=(0.0005s 0.0020s 0.0080s 0.0333s 0.1250s 0.5000s 2.0000s)
+MS=(   670     750     800     710     820     1280    2760)
+
+# Round plan: a "full" round shoots all 7 steps, a "fast" round shoots only
+# the first 4 (corona only -- skips the near-static landscape steps). Full
+# rounds bracket the run and land on mid-totality.
+ROUNDS=(full fast fast fast fast fast fast fast fast fast \
+        full fast fast fast fast fast fast fast fast fast \
+        full)
+
+FULL_MS=0; for m in "${MS[@]}";        do FULL_MS=$((FULL_MS + m)); done
+FAST_MS=0; for ((i = 0; i < 4; i++));  do FAST_MS=$((FAST_MS + MS[i])); done
+
+TOTAL_ROUNDS=${#ROUNDS[@]}
+TOTAL_FRAMES=0
+TOTAL_MS=0
+for r in "${ROUNDS[@]}"; do
+  if [[ "$r" == full ]]; then TOTAL_FRAMES=$((TOTAL_FRAMES + 7)); TOTAL_MS=$((TOTAL_MS + FULL_MS))
+  else                        TOTAL_FRAMES=$((TOTAL_FRAMES + 4)); TOTAL_MS=$((TOTAL_MS + FAST_MS))
+  fi
+done
+
+# uutils coreutils ignores date's %3N width modifier and returns nanoseconds,
+# not milliseconds -- truncating %N works on both uutils and GNU.
+now_ms() { local t; t="$(date +%s%N)"; printf '%s' "${t:0:13}"; }
+
+confirm() {
+  local ans
+  read -rp "$1 [y/N] " ans
+  [[ "$ans" =~ ^[Yy]$ ]]
+}
+
+echo "=== Experiment 3 -- Nikon Z50 wide-angle HDR ==="
+echo
+
+# --- connection ------------------------------------------------------------
+pkill -f '[g]vfsd-gphoto2' 2>/dev/null && sleep 1
+
+DETECT="$(gphoto2 --auto-detect 2>/dev/null)"
+PORT="$(grep "$MODEL" <<<"$DETECT" | awk '{print $NF}')"
+if [[ -z "$PORT" ]]; then
+  echo "No $MODEL found. Check the USB cable and that the camera is on."
+  exit 1
+fi
+echo "Connected: $MODEL on $PORT"
+
+get() { gphoto2 --port "$PORT" --get-config "$1" 2>/dev/null | sed -n 's/^Current: //p'; }
+
+BATT="$(get batterylevel)"
+if [[ -z "$BATT" ]]; then
+  echo "Camera found but not responding -- something else is holding the USB interface."
+  echo "Check with: fuser -v /dev/bus/usb/$(tr ',' '/' <<<"${PORT#usb:}")"
+  exit 1
+fi
+
+# --- settings ----------------------------------------------------------------
+echo
+echo "Applying settings..."
+gphoto2 --port "$PORT" --set-config capturetarget="Memory card" >/dev/null 2>&1
+gphoto2 --port "$PORT" --set-config f-number="f/5.6"             >/dev/null 2>&1
+gphoto2 --port "$PORT" --set-config iso=200                      >/dev/null 2>&1
+gphoto2 --port "$PORT" --set-config exposurecompensation=0       >/dev/null 2>&1
+gphoto2 --port "$PORT" --set-config imagequality="NEF (Raw)"     >/dev/null 2>&1
+
+echo "  capture target : $(get capturetarget)"
+echo "  aperture       : $(get f-number)"
+echo "  ISO            : $(get iso)"
+echo "  exposure comp  : $(get exposurecompensation)"
+echo "  image quality  : $(get imagequality)"
+echo "  battery        : $BATT"
+echo
+echo "  exposure program : $(get expprogram)   (must be M -- set by hand)"
+echo "  focus mode        : $(get focusmode)   (must be Manual -- set by hand)"
+echo
+
+if ! confirm "Proceed with these settings?"; then
+  echo "Stopped. Fix settings on the camera body and rerun."
+  exit 1
+fi
+
+if ! confirm "Focus manual, locked at infinity, ring taped?"; then
+  echo "Stopped. Set focus on the camera body and rerun."
+  exit 1
+fi
+
+# --- test capture --------------------------------------------------------
+echo
+echo "Firing test capture..."
+gphoto2 --port "$PORT" --trigger-capture >/dev/null 2>&1
+
+if ! confirm "Did you hear the shutter click?"; then
+  echo "Stopped. Check the camera, cable and port."
+  exit 1
+fi
+
+# --- arm -------------------------------------------------------------------
+echo
+echo "Ready: $TOTAL_FRAMES frames, $TOTAL_ROUNDS rounds, est. $((TOTAL_MS / 1000))s."
+echo "Press ENTER at C2 to start. No filter to remove at this focal length."
+read -r
+
+# --- sequence ----------------------------------------------------------------
+T0=$(now_ms)
+FRAME=0
+ROUND=0
+for RTYPE in "${ROUNDS[@]}"; do
+  ROUND=$((ROUND + 1))
+  if [[ "$RTYPE" == full ]]; then LAST=6; else LAST=3; fi
+  for ((i = 0; i <= LAST; i++)); do
+    FRAME=$((FRAME + 1))
+    gphoto2 --port "$PORT" --set-config shutterspeed="${VALUE[$i]}" --trigger-capture >/dev/null 2>&1
+    OK=$?
+    EL=$(( $(now_ms) - T0 ))
+    RM=$(( TOTAL_MS - EL )); (( RM < 0 )) && RM=0
+    STATUS="ok"; (( OK != 0 )) && STATUS="FAILED"
+    printf 'round %2d/%d  seq %3d/%d  %-6s  elapsed %d.%ds  remaining %d.%ds  %s\n' \
+      "$ROUND" "$TOTAL_ROUNDS" "$FRAME" "$TOTAL_FRAMES" "${LABEL[$i]}" \
+      "$((EL / 1000))" "$(((EL % 1000) / 100))" "$((RM / 1000))" "$(((RM % 1000) / 100))" "$STATUS"
+  done
+done
+
+# --- done --------------------------------------------------------------------
+EL=$(( $(now_ms) - T0 ))
+echo
+echo "Done: $FRAME frames in $((EL / 1000)).$(((EL % 1000) / 100))s."
+echo "Verify: files are on the card in DCIM. Offload before formatting."

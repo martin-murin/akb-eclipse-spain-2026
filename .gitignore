@@ -10,6 +10,7 @@ captures/
 *.cr2
 *.cr3
 *.nef
+*.NEF
 *.dng
 
 # Editor / OS noise

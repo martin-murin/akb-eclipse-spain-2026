@@ -1,0 +1,24 @@
+16:23:42.495  === exp3-capture: exp3-totality ===
+16:23:42.608  camera : Nikon Z50 on usb:001,007   (1 camera(s) on this host)
+16:23:43.136  target : Memory card
+16:23:43.891  config :  |  | ISO  |  | focus  | EC  | batt  | 
+16:23:43.898  WARNING: expprogram=, not M — exposures will not be what you set
+16:23:43.905  WARNING: aperture , brochure specifies f/5.6
+16:23:43.912  WARNING: ISO , brochure specifies 200
+16:23:43.918  WARNING: exposure compensation , should be 0
+16:23:43.926  WARNING: focus mode '' — set MF on the body and tape the ring (cannot be set over USB)
+16:23:43.933  WARNING: image quality '' — brochure specifies RAW
+16:23:43.940  ^^^ fix the above before firing, or expect an unusable set
+16:23:43.947  ladder : corona-weighted — 3 full ladders (open/max/close) + 19 fast passes
+16:23:43.954           sequence: FULL, 10x fast, FULL, 9x fast, FULL
+16:23:43.961           full = 7 steps, 7790ms   fast = steps 1-4, 2930ms
+16:23:43.968  plan   : 97 frames, est. 79.0s  (budget 85s totality)
+16:23:43.977           step 1  1/2000  0.0005s   inner corona         670ms  [fast]
+16:23:43.985           step 2  1/500   0.0020s   mid corona           750ms  [fast]
+16:23:43.992           step 3  1/125   0.0080s   outer corona         800ms  [fast]
+16:23:44.000           step 4  1/30    0.0333s   stars/planets        710ms  [fast]
+16:23:44.007           step 5  1/8     0.1250s   horizon+sky          820ms
+16:23:44.015           step 6  1/2     0.5000s   landscape shadow    1280ms
+16:23:44.024           step 7  2s      2.0000s   deep foreground     2760ms
+16:23:44.031  output : card only, no download  (offload afterwards)
+16:23:44.038  --- dry run, nothing fired ---

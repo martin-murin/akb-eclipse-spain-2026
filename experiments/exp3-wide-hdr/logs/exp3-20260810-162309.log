@@ -1,0 +1,109 @@
+16:23:09.943  === exp3-capture: exp3-totality ===
+16:23:09.974  killed gvfsd-gphoto2
+16:23:11.075  camera : Nikon Z50 on usb:001,007   (1 camera(s) on this host)
+16:23:11.397  target : Memory card
+16:23:12.822  config : M | f/5.6 | ISO 200 | NEF+Normal | focus Manual | EC 0 | batt 100% | Single Shot
+16:23:12.830  ladder : corona-weighted — 3 full ladders (open / max / close) + ~19 fast passes
+16:23:12.838           full = 7 steps, 7790ms   fast = steps 1-4, 2930ms
+16:23:12.845           est. 97 frames in 80s
+16:23:12.854           step 1  1/2000  0.0005s   inner corona         670ms  [fast]
+16:23:12.863           step 2  1/500   0.0020s   mid corona           750ms  [fast]
+16:23:12.871           step 3  1/125   0.0080s   outer corona         800ms  [fast]
+16:23:12.879           step 4  1/30    0.0333s   stars/planets        710ms  [fast]
+16:23:12.887           step 5  1/8     0.1250s   horizon+sky          820ms
+16:23:12.894           step 6  1/2     0.5000s   landscape shadow    1280ms
+16:23:12.902           step 7  2s      2.0000s   deep foreground     2760ms
+16:23:12.909  output : card only, no download  (offload afterwards)
+16:23:14.208  >>> GO — 80s window
+16:23:15.522  frame   1  FULL step 1/7  1/2000  inner corona       t+1.314s
+16:23:16.414  frame   2  FULL step 2/7  1/500   mid corona         t+2.207s
+16:23:17.364  frame   3  FULL step 3/7  1/125   outer corona       t+3.157s
+16:23:18.574  frame   4  FULL step 4/7  1/30    stars/planets      t+4.366s
+16:23:19.922  frame   5  FULL step 5/7  1/8     horizon+sky        t+5.714s
+16:23:21.118  frame   6  FULL step 6/7  1/2     landscape shadow   t+6.910s
+16:23:24.374  frame   7  FULL step 7/7  2s      deep foreground    t+10.166s
+16:23:25.297  frame   8  fast step 1/7  1/2000  inner corona       t+11.089s
+16:23:26.221  frame   9  fast step 2/7  1/500   mid corona         t+12.013s
+16:23:27.185  frame  10  fast step 3/7  1/125   outer corona       t+12.977s
+16:23:28.212  frame  11  fast step 4/7  1/30    stars/planets      t+14.005s
+16:23:29.043  frame  12  fast step 1/7  1/2000  inner corona       t+14.830s
+16:23:29.745  frame  13  fast step 2/7  1/500   mid corona         t+15.523s
+16:23:30.666  frame  14  fast step 3/7  1/125   outer corona       t+16.443s
+16:23:31.772  frame  15  fast step 4/7  1/30    stars/planets      t+17.551s
+16:23:32.769  frame  16  fast step 1/7  1/2000  inner corona       t+18.551s
+16:23:33.464  frame  17  fast step 2/7  1/500   mid corona         t+19.252s
+16:23:34.185  frame  18  fast step 3/7  1/125   outer corona       t+19.976s
+16:23:35.047  frame  19  fast step 4/7  1/30    stars/planets      t+20.838s
+16:23:36.008  frame  20  fast step 1/7  1/2000  inner corona       t+21.795s
+16:23:36.744  frame  21  fast step 2/7  1/500   mid corona         t+22.527s
+16:23:37.552  frame  22  fast step 3/7  1/125   outer corona       t+23.332s
+16:23:38.493  frame  23  fast step 4/7  1/30    stars/planets      t+24.286s
+16:23:39.234  frame  24  fast step 1/7  1/2000  inner corona       t+25.027s
+16:23:40.028  frame  25  fast step 2/7  1/500   mid corona         t+25.820s
+16:23:40.953  frame  26  fast step 3/7  1/125   outer corona       t+26.746s
+16:23:41.725  frame  27  fast step 4/7  1/30    stars/planets      t+27.517s
+16:23:42.633  frame  28  fast step 1/7  1/2000  inner corona       t+28.425s
+16:23:42.755  frame  29  fast step 2  1/500   *** FAILED ***
+16:23:42.867  frame  30  fast step 3  1/125   *** FAILED ***
+16:23:42.976  frame  31  fast step 4  1/30    *** FAILED ***
+16:23:43.103  frame  32  fast step 1  1/2000  *** FAILED ***
+16:23:44.336  frame  33  fast step 2/7  1/500   mid corona         t+30.128s
+16:23:44.449  frame  34  fast step 3  1/125   *** FAILED ***
+16:23:45.241  frame  35  fast step 4/7  1/30    stars/planets      t+31.033s
+16:23:45.920  frame  36  fast step 1/7  1/2000  inner corona       t+31.709s
+16:23:46.828  frame  37  fast step 2/7  1/500   mid corona         t+32.620s
+16:23:47.687  frame  38  fast step 3/7  1/125   outer corona       t+33.479s
+16:23:48.518  frame  39  fast step 4/7  1/30    stars/planets      t+34.297s
+16:23:49.444  frame  40  fast step 1/7  1/2000  inner corona       t+35.224s
+16:23:50.176  frame  41  fast step 2/7  1/500   mid corona         t+35.957s
+16:23:51.101  frame  42  fast step 3/7  1/125   outer corona       t+36.882s
+16:23:51.857  frame  43  fast step 4/7  1/30    stars/planets      t+37.637s
+16:23:52.995  frame  44  FULL step 1/7  1/2000  inner corona       t+38.774s
+16:23:54.010  frame  45  FULL step 2/7  1/500   mid corona         t+39.790s
+16:23:55.041  frame  46  FULL step 3/7  1/125   outer corona       t+40.822s
+16:23:56.053  frame  47  FULL step 4/7  1/30    stars/planets      t+41.831s
+16:23:56.919  frame  48  FULL step 5/7  1/8     horizon+sky        t+42.699s
+16:23:58.326  frame  49  FULL step 6/7  1/2     landscape shadow   t+44.109s
+16:24:01.224  frame  50  FULL step 7/7  2s      deep foreground    t+47.006s
+16:24:02.005  frame  51  fast step 1/7  1/2000  inner corona       t+47.790s
+16:24:02.965  frame  52  fast step 2/7  1/500   mid corona         t+48.750s
+16:24:03.924  frame  53  fast step 3/7  1/125   outer corona       t+49.709s
+16:24:04.908  frame  54  fast step 4/7  1/30    stars/planets      t+50.693s
+16:24:05.624  frame  55  fast step 1/7  1/2000  inner corona       t+51.408s
+16:24:06.568  frame  56  fast step 2/7  1/500   mid corona         t+52.350s
+16:24:07.453  frame  57  fast step 3/7  1/125   outer corona       t+53.238s
+16:24:08.436  frame  58  fast step 4/7  1/30    stars/planets      t+54.221s
+16:24:09.341  frame  59  fast step 1/7  1/2000  inner corona       t+55.133s
+16:24:10.029  frame  60  fast step 2/7  1/500   mid corona         t+55.819s
+16:24:11.060  frame  61  fast step 3/7  1/125   outer corona       t+56.841s
+16:24:12.049  frame  62  fast step 4/7  1/30    stars/planets      t+57.827s
+16:24:13.087  frame  63  fast step 1/7  1/2000  inner corona       t+58.869s
+16:24:14.077  frame  64  fast step 2/7  1/500   mid corona         t+59.857s
+16:24:14.863  frame  65  fast step 3/7  1/125   outer corona       t+60.645s
+16:24:15.819  frame  66  fast step 4/7  1/30    stars/planets      t+61.601s
+16:24:16.818  frame  67  fast step 1/7  1/2000  inner corona       t+62.598s
+16:24:17.846  frame  68  fast step 2/7  1/500   mid corona         t+63.626s
+16:24:18.734  frame  69  fast step 3/7  1/125   outer corona       t+64.516s
+16:24:19.623  frame  70  fast step 4/7  1/30    stars/planets      t+65.403s
+16:24:20.394  frame  71  fast step 1/7  1/2000  inner corona       t+66.175s
+16:24:21.162  frame  72  fast step 2/7  1/500   mid corona         t+66.939s
+16:24:21.945  frame  73  fast step 3/7  1/125   outer corona       t+67.726s
+16:24:23.014  frame  74  fast step 4/7  1/30    stars/planets      t+68.795s
+16:24:24.062  frame  75  fast step 1/7  1/2000  inner corona       t+69.842s
+16:24:24.781  frame  76  fast step 2/7  1/500   mid corona         t+70.564s
+16:24:25.891  frame  77  fast step 3/7  1/125   outer corona       t+71.683s
+16:24:26.669  frame  78  fast step 4/7  1/30    stars/planets      t+72.450s
+16:24:27.709  frame  79  FULL step 1/7  1/2000  inner corona       t+73.490s
+16:24:28.568  frame  80  FULL step 2/7  1/500   mid corona         t+74.349s
+16:24:29.521  frame  81  FULL step 3/7  1/125   outer corona       t+75.302s
+16:24:30.485  frame  82  FULL step 4/7  1/30    stars/planets      t+76.266s
+16:24:31.497  frame  83  FULL step 5/7  1/8     horizon+sky        t+77.279s
+16:24:32.887  frame  84  FULL step 6/7  1/2     landscape shadow   t+78.672s
+16:24:35.764  frame  85  FULL step 7/7  2s      deep foreground    t+81.547s
+16:24:35.835  <<< DONE in 81.618s
+16:24:35.852      frames      : 85   (5 failed)
+16:24:35.871      full ladders: 3   (complete 7-step HDR sets, mergeable)
+16:24:35.888      fast passes : 16   (64 corona frames)
+16:24:35.905      on card     : verify the count before you strike the rig
+16:24:35.923  verify : gphoto2 --port usb:001,007 --folder /store_00010001/DCIM/<ROLL> --list-files | wc -l
+16:24:35.940  log    : logs/exp3-20260810-162309.log
