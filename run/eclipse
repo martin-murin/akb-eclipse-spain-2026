@@ -40,8 +40,8 @@ now_ms() { local t; t="$(date +%s%N)"; printf '%s' "${t:0:13}"; }
 
 confirm() {
   local ans
-  read -rp "$1 [y/N] " ans
-  [[ "$ans" =~ ^[Yy]$ ]]
+  read -rp "$1 [Y/n] " ans
+  [[ -z "$ans" || "$ans" =~ ^[Yy]$ ]]
 }
 
 echo "=== Experiment 3 -- Nikon Z50 wide-angle HDR ==="
