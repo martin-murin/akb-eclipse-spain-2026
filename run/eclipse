@@ -17,12 +17,37 @@ WHY NO USB
 
 HOW THE CAPTURE WORKS
   Drive mode = Cont. Bracket 3.0EV x 5. HOLDING the shutter over BLE for 2.5 s
-  fires the whole 5-frame ladder in ~1.7 s:
+  fires the whole 5-frame ladder in ~1.7 s. Every burst is one complete HDR set.
+  Nothing is changed on the camera during totality; frames land on the CARD.
 
-      1/4000 . 1/500 . 1/60 . 1/8 . 1s          (12 EV)
+THE LADDER
+  5 frames at 3.0 EV steps  ->  offsets 0, +/-3, +/-6 EV  =  12 EV span.
+  1 EV = a factor of 2, so +/-6 EV means x64 and /64 the base exposure time.
 
-  So every burst is one complete HDR set. Nothing is changed on the camera
-  during totality. Frames land on the CARD (offload with a card reader).
+      offset   factor   1/60 x factor   camera picks   what it is for
+      ------   ------   -------------   ------------   ------------------------
+      -6 EV    / 64     1/3840          1/4000         prominences, diamond ring
+      -3 EV    / 8      1/480           1/500          beads, inner corona
+       0       x 1      1/60            1/60           corona 0.5-1 R_sun
+      +3 EV    x 8      1/7.5           1/8            corona 1-2 R_sun
+      +6 EV    x 64     1.067 s         1s             outer corona, earthshine
+
+  The camera snaps each to its nearest available shutter speed -- it cannot do
+  1/3840, so it uses 1/4000.
+
+  Bracket order is set to  - > 0 > +  on the camera, so the FIRST frame of every
+  burst is 1/4000. That is deliberate: it is the diamond-ring exposure, and it
+  means the first frame after you press ENTER is the one you most want at C2.
+
+  WHY --hold IS 2.5 s
+    Four of the five frames take under 0.15 s combined. The +6 EV rung alone
+    needs a full second plus overhead, so the burst runs ~1.7 s. Releasing
+    early truncates it -- measured: 0.6 s hold gave 4 frames, losing the 1s one.
+
+  IF YOU CHANGE THE BASE, BOTH TIMINGS MOVE
+    base 1/30  -> top rung 2 s   -> hold ~3.5 s, cadence ~7 s
+    base 1/60  -> top rung 1 s   -> hold  2.5 s, cadence  6 s   <- current
+    base 1/125 -> top rung 1/2 s -> hold ~2.0 s, cadence ~5.5 s
 
 VERIFIED 2026-08-10, read back from the card by EXIF:
   16 bursts / 80 frames / 0 short bursts / spacing 5-7 s across 95 s
@@ -83,7 +108,8 @@ class Cam:
 
     def __init__(self, addr):
         self.addr, self.cli, self.frames = addr, None, 0
-        self.reject = None
+        self.reject = None      # camera reachable but refusing commands
+        self.err = None         # could not reach the camera at all
 
     async def connect(self, quiet=False, tries=5):
         """Connect and PROVE the camera obeys. Retries: org.bluez.Error.Failed
@@ -113,14 +139,20 @@ class Cam:
 
                 # A GATT link proves nothing. Focus half-press fires no frame;
                 # if Bluetooth Rmt Ctrl is Off the camera refuses it.
-                await self.cli.write_gatt_char(RC, FOCUS_DOWN, response=True)
-                await asyncio.sleep(0.08)
-                await self.cli.write_gatt_char(RC, FOCUS_UP, response=True)
-                await self.release()      # belt and braces
+                try:
+                    await self.cli.write_gatt_char(RC, FOCUS_DOWN, response=True)
+                    await asyncio.sleep(0.08)
+                    await self.cli.write_gatt_char(RC, FOCUS_UP, response=True)
+                except Exception as e:
+                    self.reject = e        # reached it, but it refused us
+                    raise
+                await self.release()       # belt and braces
                 return True
 
             except Exception as e:
                 err = e
+                if self.reject is not None and n < tries:
+                    break          # a refusal will not fix itself by retrying
                 if not quiet:
                     print(f"\r   {C['y']}attempt {n}/{tries}:{C['x']} "
                           f"{C['d']}{str(e)[:44]}{C['x']}" + " " * 12, flush=True)
@@ -130,7 +162,7 @@ class Cam:
                     pass
                 if n < tries:
                     await asyncio.sleep(2.5)
-        self.reject = err
+        self.err = err
         return False
 
     def _status(self, _h, data):
@@ -190,6 +222,36 @@ async def wait_enter_alive(cam, prompt_drawn):
                       end="", flush=True)
 
 
+async def fire(cam, a, duration, logf, label):
+    """Burst repeatedly for `duration` seconds. Never aborts."""
+    t0 = time.time(); end = t0 + duration
+    n = fails = 0
+    logf.write(f"{label} start {time.strftime('%H:%M:%S')} dur={duration}\n")
+    while time.time() < end:
+        cyc = time.time(); n += 1
+        try:
+            if not cam.up and not await cam.ensure():
+                raise RuntimeError("link down")
+            await cam.burst(a.hold)
+        except Exception:
+            try:                                   # one retry on a fresh link
+                await cam.connect(quiet=True, tries=1)
+                await cam.burst(a.hold)
+            except Exception as e2:
+                fails += 1
+                logf.write(f"  {label} burst {n} FAILED: {e2}\n")
+        el = time.time() - t0
+        logf.write(f"  {label} burst {n} t+{el:.1f}s\n"); logf.flush()
+        bar = "█" * int(el / duration * 26)
+        print(f"\r   BURST {n:2d}   [{bar:<26}]   T-{int(max(0,end-time.time())):3d}s  ",
+              end="", flush=True)
+        rest = a.cadence - (time.time() - cyc)
+        if rest > 0:
+            await asyncio.sleep(min(rest, max(0.0, end - time.time())))
+    print()
+    return n, fails
+
+
 async def main(a):
     print(f"\n{C['b']}  ECLIPSE RUN{C['x']}   {time.strftime('%Y-%m-%d %H:%M')}")
     print(f"  {C['d']}ladder per burst: {LADDER}{C['x']}")
@@ -206,17 +268,19 @@ async def main(a):
         print(f"\r   {C['r']}✗ {e}{C['x']}")
     if not ok:
         if cam.reject is not None:
-            print(f"\r   {C['r']}✗ camera REJECTED the command{C['x']}   ")
+            print(f"\r   {C['r']}✗ camera REACHED but REFUSED the command{C['x']}   ")
             print(f"   {C['d']}{cam.reject}{C['x']}\n")
-            print(f"   The link is up but the camera refuses commands. Almost always:")
+            print(f"   Almost always this one setting:")
             print(f"     {C['b']}MENU > Network > Bluetooth Rmt Ctrl > On{C['x']}")
             print("     ^ own item under Network, off by default,")
             print("       and 'Reset Network Set.' turns it back Off")
         else:
-            print(f"\r   {C['r']}✗ could not connect{C['x']}   \n")
-            print("   On the camera:")
+            print(f"\r   {C['r']}✗ could not reach the camera{C['x']}   ")
+            print(f"   {C['d']}{cam.err}{C['x']}\n")
+            print("   Check:")
+            print("     camera POWERED ON and awake  (Auto power off should be OFF)")
             print("     MENU > Network > Bluetooth Function > On")
-            print("     MENU > Network > Bluetooth Rmt Ctrl > On")
+            print("     laptop within a few metres — weak signal causes bluez errors")
         print(f"\n   Diagnose with:  {C['b']}run/connect{C['x']}\n")
         return 1
     print(f"\r   {C['g']}✓ connected — camera accepts commands{C['x']}   ")
@@ -270,63 +334,54 @@ async def main(a):
             print(f"   {C['d']}not fire either, the problem is not Bluetooth.{C['x']}\n")
             return 1
 
-    # ---- 5. armed --------------------------------------------------------
-    n_bursts = int(a.duration / a.cadence)
-    head(5, "ARMED")
-    print(f"   {a.duration:g}s · burst every {a.cadence:g}s · ~{n_bursts} ladders "
-          f"· ~{n_bursts*5} frames")
-    print(f"   {C['d']}first burst catches the C2 diamond ring, last the C3 beads{C['x']}")
-    print()
-    print(f"   {C['b']}┌────────────────────────────────────────────┐{C['x']}")
-    print(f"   {C['b']}│                                            │{C['x']}")
-    print(f"   {C['b']}│      FILTER OFF   →   press ENTER          │{C['x']}")
-    print(f"   {C['b']}│                                            │{C['x']}")
-    print(f"   {C['b']}└────────────────────────────────────────────┘{C['x']}")
-
-    await wait_enter_alive(cam, "FILTER OFF → press ENTER")
-
-    # ---- 6. the run ------------------------------------------------------
+    # ---- 5. PHASE 1: entry beads + totality ------------------------------
     import os
     os.makedirs("logs", exist_ok=True)
     logp = f"logs/run-{time.strftime('%Y%m%d-%H%M%S')}.log"
     logf = open(logp, "w")
-    t0 = time.time(); end = t0 + a.duration
-    n = fails = 0
-    logf.write(f"start {time.strftime('%H:%M:%S')}  dur={a.duration} hold={a.hold} "
-               f"cadence={a.cadence}\n")
 
-    while time.time() < end:
-        cyc = time.time(); n += 1
-        try:
-            if not cam.up and not await cam.ensure():
-                raise RuntimeError("link down")
-            await cam.burst(a.hold)
-        except Exception:
-            # one immediate retry through a fresh link, then move on
-            try:
-                await cam.connect(quiet=True, tries=1)
-                await cam.burst(a.hold)
-            except Exception as e2:
-                fails += 1
-                logf.write(f"  burst {n} FAILED: {e2}\n")
-            # never abort: a lost burst costs one ladder, stopping costs the eclipse
-        el = time.time() - t0
-        logf.write(f"  burst {n} t+{el:.1f}s\n"); logf.flush()
-        bar = "█" * int(el / a.duration * 28)
-        print(f"\r   BURST {n:2d}   [{bar:<28}]   T-{int(max(0,end-time.time())):3d}s  ",
-              end="", flush=True)
-        rest = a.cadence - (time.time() - cyc)
-        if rest > 0:
-            await asyncio.sleep(min(rest, max(0.0, end - time.time())))
+    n1 = int(a.duration / a.cadence)
+    head(5, "PHASE 1 — entry beads + totality")
+    print(f"   {a.duration:g}s · burst every {a.cadence:g}s · ~{n1} ladders "
+          f"· ~{n1*5} frames")
+    print()
+    print(f"   {C['b']}Press ENTER {a.lead:g} SECONDS BEFORE C2.{C['x']}")
+    print(f"   {C['d']}The first burst fires immediately — that is what catches the{C['x']}")
+    print(f"   {C['d']}diamond ring and beads on the way IN. Filter off first.{C['x']}")
+    print()
+    print(f"   {C['b']}┌──────────────────────────────────────────────┐{C['x']}")
+    print(f"   {C['b']}│                                              │{C['x']}")
+    print(f"   {C['b']}│   FILTER OFF  →  ENTER at C2 minus {a.lead:>2.0f}s        │{C['x']}")
+    print(f"   {C['b']}│                                              │{C['x']}")
+    print(f"   {C['b']}└──────────────────────────────────────────────┘{C['x']}")
 
-    el = time.time() - t0
-    print(f"\n\n   {C['g']}DONE{C['x']} — {n} bursts in {el:.1f}s "
-          f"({fails} failed) → ~{n*5} frames expected on the card")
+    await wait_enter_alive(cam, "ENTER at C2-%gs" % a.lead)
+    n_1, f_1 = await fire(cam, a, a.duration, logf, "phase1")
+
+    # ---- 6. PHASE 2: exit beads, triggered BY EYE ------------------------
+    head(6, "PHASE 2 — exit beads (you time this)")
+    print(f"   Totality duration varies with where you actually stood, so this")
+    print(f"   one is not on a timer.")
+    print()
+    print(f"   {C['b']}Watch the Moon's edge. The instant the diamond ring appears,{C['x']}")
+    print(f"   {C['b']}press ENTER.{C['x']}  Then get the filter back on.")
+    print()
+    print(f"   {C['b']}┌──────────────────────────────────────────────┐{C['x']}")
+    print(f"   {C['b']}│                                              │{C['x']}")
+    print(f"   {C['b']}│   ENTER the moment you see the C3 beads      │{C['x']}")
+    print(f"   {C['b']}│                                              │{C['x']}")
+    print(f"   {C['b']}└──────────────────────────────────────────────┘{C['x']}")
+
+    await wait_enter_alive(cam, "ENTER at C3 beads")
+    n_2, f_2 = await fire(cam, a, a.exit, logf, "phase2")
+
+    print(f"\n   {C['g']}DONE{C['x']} — phase 1: {n_1} bursts, phase 2: {n_2} bursts "
+          f"({f_1+f_2} failed) → ~{(n_1+n_2)*5} frames expected")
     print(f"\n   {C['b']}*** FILTER BACK ON ***{C['x']}\n")
     print(f"   {C['d']}log: {logp}{C['x']}")
-    print(f"   {C['d']}verify: scripts/exif-summary.sh <offload-dir>  "
-          f"→ expect ~{n} groups of 5{C['x']}\n")
-    logf.write(f"done {n} bursts, {fails} failed, {el:.1f}s\n"); logf.close()
+    print(f"   {C['d']}verify: scripts/exif-summary.sh <dir>  → "
+          f"expect ~{n_1+n_2} groups of 5{C['x']}\n")
+    logf.write(f"done phase1={n_1} phase2={n_2} failed={f_1+f_2}\n"); logf.close()
 
     await cam.release()
     try:
@@ -338,7 +393,12 @@ async def main(a):
 
 p = argparse.ArgumentParser()
 p.add_argument("--addr", default=ADDR)
-p.add_argument("--duration", type=float, default=95.0, help="C2 → C3+10s")
+p.add_argument("--duration", type=float, default=80.0,
+               help="phase 1 seconds (entry beads + totality)")
+p.add_argument("--exit", type=float, default=20.0,
+               help="phase 2 seconds (exit beads, you trigger it)")
+p.add_argument("--lead", type=float, default=10.0,
+               help="how many seconds before C2 to press ENTER")
 p.add_argument("--hold", type=float, default=2.5, help="2.5s captures all 5 rungs")
 p.add_argument("--cadence", type=float, default=6.0, help="buffer needs ~5s per burst")
 p.add_argument("--skip-checks", action="store_true", help="straight to ARMED (testing)")
