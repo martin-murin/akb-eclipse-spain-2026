@@ -17,3 +17,5 @@ captures/
 *.swo
 *~
 .DS_Store
+
+run/__pycache__

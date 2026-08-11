@@ -18,25 +18,25 @@ C1 19:34:40    C2 20:29:02    MAX 20:29:44    C3 20:30:27    C4 21:07:33
 [ ] solar filter ON before pointing anywhere near the Sun
 ```
 
-## 1b — Camera settings  (tethered, then UNPLUG)
+## 1b — Camera settings  (ALL set by hand on the camera — no USB)
 ```
-[ ] USB in, MENU > Setup > USB > USB Connection > PC Remote
-[ ] ./scripts/configure.sh          all green
-[ ] ./scripts/preflight.sh          all green
-[ ] UNPLUG THE CABLE                (PC Remote + BLE conflict)
-```
-Expected: `M` · `f/8` · `ISO 400` · base `1/60` · `RAW` · Manual focus · Daylight WB
-
-## 1c — Camera menu  (cannot be checked over USB)
-```
-[ ] Long Exposure NR ............ OFF     (doubles every >=1 s frame)
-[ ] High ISO NR ................. OFF
-[ ] Auto power-off / Power Save .. OFF    (sleeping loses focus AND Bluetooth)
+[ ] Mode dial ................... M
+[ ] Base shutter ................ 1/60
+[ ] Aperture .................... f/8
+[ ] ISO ......................... 400
+[ ] Quality ..................... RAW
+[ ] Exposure comp ............... 0
+[ ] White balance ............... Daylight
 [ ] Drive mode .................. Cont. Bracket  3.0EV  5 Image
 [ ] Bracket order ............... - > 0 > +      (fast rung first, for beads)
+[ ] Long Exposure NR ............ OFF     (doubles every >=1 s frame)
+[ ] High ISO NR ................. OFF
+[ ] Auto power-off / Power Save . OFF     (sleeping loses focus AND Bluetooth)
 [ ] Card ........................ formatted IN CAMERA, >=25 GB free
 [ ] Battery ..................... fresh, spare in pocket
 ```
+**No cable at any point.** USB/PC-Remote caused nearly every failure in testing.
+The camera's own screen is the source of truth.
 
 ## 1d — Lens  (invisible to software — check by eye)
 ```
@@ -44,6 +44,9 @@ Expected: `M` · `f/8` · `ISO 400` · base `1/60` · `RAW` · Manual focus · D
 [ ] AF/MF ........ MF
 [ ] Focus limiter  inf-15 m
 [ ] Zoom ......... 500 mm, taped if the barrel creeps
+[ ] ZOOM CHECK ... try to set aperture WIDER than f/6.7.
+                   If f/5 or f/6.3 is selectable you are NOT at 500 mm.
+                   At 500 mm the lens stops at f/6.7 (variable-aperture zoom).
 ```
 
 ## 1e — Bluetooth  ⚠️ THE ONE THAT SILENTLY BREAKS
@@ -52,8 +55,14 @@ Expected: `M` · `f/8` · `ISO 400` · base `1/60` · `RAW` · Manual focus · D
         ^ its OWN item under Network, NOT inside Bluetooth Settings
         ^ OFF by default, and "Reset Network Set." turns it back OFF
 [ ] conda activate astro
-[ ] python scripts/ble-doctor.py --fire     must print CAMERA RESPONDED
+[ ] run/connect        must print CONNECTED — camera accepts commands
 ```
+
+⚠️ **The camera must be in SHOOTING MODE for any remote command to work.**
+In a menu or in playback, BLE commands are **accepted and silently ignored** —
+no error on the laptop, no error on the camera, nothing fires. Half-press the
+camera's shutter to return to shooting. Easy to hit on the day, because you
+will be checking settings right up to C2.
 
 ## 1f — Focus  (T-1 h, ~19:20)
 ```
@@ -66,15 +75,17 @@ Expected: `M` · `f/8` · `ISO 400` · base `1/60` · `RAW` · Manual focus · D
 
 ## 1g — Dress rehearsal  (do this, don't skip)
 ```
-[ ] python scripts/eclipse-ble.py --duration 30
+[ ] run/eclipse --duration 30
+[ ] LISTEN: 5 shots per burst, the 1s frame audibly longer
 [ ] playback: 5 groups of 5 frames, exposures varying
 ```
 
 ## 1h — Re-check late  (~20:10, last calm moment)
 ```
 [ ] focus re-checked  (temperature falls as the Sun sets, focus drifts with it)
-[ ] ~20:20: python scripts/eclipse-ble.py   -> leave ARMED at the FILTER OFF prompt
-[ ] USB unplugged, battery %, card space
+[ ] ~20:20: run/eclipse   -> leave ARMED at the FILTER OFF prompt
+[ ] camera in SHOOTING mode, NOT in a menu   <-- kills every remote command
+[ ] battery %, card space
 ```
 
 ---
@@ -93,6 +104,7 @@ The script runs 95 s. Every burst = one full ladder
 ## During totality
 ```
 [ ] DO NOTHING. Do not stop the script. Do not touch the camera.
+[ ] before ENTER: camera must be in SHOOTING mode, NOT in a menu
 [ ] Watch the eclipse. At most ONE extra task (phone panorama / wide shot).
 ```
 
@@ -155,7 +167,13 @@ causes permanent eye injury through a viewfinder.
 # IF SOMETHING BREAKS AT C2
 
 ```
-Bluetooth won't connect  ->  plug USB, PC Remote, ./scripts/eclipse-capture.sh
+Nothing fires            ->  camera in a MENU or PLAYBACK? half-press its
+                             shutter to return to shooting. Silent failure:
+                             commands accepted, nothing happens.
+
+Bluetooth won't connect  ->  run/connect  tells you which layer failed.
+                             Move the laptop CLOSER (weak signal = bluez errors).
+                             Last resort: USB, ./scripts/eclipse-capture.sh
                              (~5 ladders instead of 16, still fully automatic)
 
 Laptop dead              ->  alpha-Remote on the phone: HOLD the shutter button

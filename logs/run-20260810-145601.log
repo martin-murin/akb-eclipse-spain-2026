@@ -1,0 +1,18 @@
+start 14:56:01  dur=95.0 hold=2.5 cadence=6.0
+  burst 1 t+2.8s
+  burst 2 t+8.8s
+  burst 3 t+14.8s
+  burst 4 t+20.8s
+  burst 5 t+26.8s
+  burst 6 t+32.8s
+  burst 7 t+38.8s
+  burst 8 t+44.8s
+  burst 9 t+50.8s
+  burst 10 t+56.8s
+  burst 11 t+62.8s
+  burst 12 t+68.8s
+  burst 13 t+74.8s
+  burst 14 t+80.8s
+  burst 15 t+86.8s
+  burst 16 t+92.8s
+done 16 bursts, 0 failed, 95.0s

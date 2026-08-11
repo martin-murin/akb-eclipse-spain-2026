@@ -4,6 +4,24 @@
 config dump). They cannot be scripted, checked, or recovered remotely — they are
 set by hand and verified by eye. Get them wrong and the software cannot tell you.
 
+## Variable aperture = a free focal-length check
+
+The 150-500 mm is **f/5 at 150 mm and f/6.7 at 500 mm**. The maximum aperture
+narrows as you zoom, so the apertures the camera *offers* tell you where the zoom is:
+
+| focal length | widest available |
+|---|---|
+| 150 mm | **f/5** |
+| ~300 mm | ~f/6.3 |
+| **500 mm** | **f/6.7** |
+
+**→ If `f/5` is selectable, you are NOT at 500 mm.** Try dialling wider than f/6.7:
+if it moves, the zoom has crept. Stopping *down* (f/8, f/11 …) works at every focal
+length, which is why f/8 is always available.
+
+This also explains apertures appearing to change on their own during testing —
+`f/7.1`, `f/6.7`, `f/6.3` were the zoom moving, not the camera misbehaving.
+
 ## The three switches
 
 | Switch | Set to | Why |

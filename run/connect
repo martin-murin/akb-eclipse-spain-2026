@@ -1,0 +1,107 @@
+#!/usr/bin/env python
+"""
+Connect to the camera. That's all this does.
+
+    conda activate astro
+    run/connect
+
+Run it after powering the camera on, to check the link is good before you
+need it. run/eclipse connects by itself — this is just for reassurance
+and for telling you what's wrong when it isn't.
+"""
+import asyncio, subprocess, sys
+from bleak import BleakScanner, BleakClient
+
+ADDR = "74:7A:90:0B:FE:5E"
+RC   = "0000ff01-0000-1000-8000-00805f9b34fb"
+FOCUS_DOWN, FOCUS_UP = bytes([0x01, 0x06]), bytes([0x01, 0x07])
+G, R, Y, D, B, X = "\033[32m", "\033[31m", "\033[33m", "\033[90m", "\033[1m", "\033[0m"
+
+
+def sh(*a):
+    try:
+        return subprocess.run(a, capture_output=True, text=True, timeout=15).stdout
+    except Exception:
+        return ""
+
+
+async def connect(addr, tries=5, verbose=True):
+    """Connect and PROVE the camera obeys. Returns (client, error_or_None).
+
+    Retries: org.bluez.Error.Failed is usually transient, especially on a weak
+    signal. A plain retry fixes it far more often than anything clever.
+    """
+    for n in range(1, tries + 1):
+        try:
+            # bluetoothd holding the link stops the camera advertising to us
+            if "Connected: yes" in sh("bluetoothctl", "info", addr):
+                sh("bluetoothctl", "disconnect", addr)
+                await asyncio.sleep(2)
+
+            dev = await BleakScanner.find_device_by_address(addr, timeout=15.0)
+            if dev is None:
+                raise RuntimeError("camera not advertising")
+
+            cli = BleakClient(dev, timeout=20.0)
+            await cli.connect()
+
+            # A GATT link proves nothing. Send a focus half-press (fires no
+            # frame): if Bluetooth Rmt Ctrl is Off the camera refuses it.
+            await cli.write_gatt_char(RC, FOCUS_DOWN, response=True)
+            await asyncio.sleep(0.08)
+            await cli.write_gatt_char(RC, FOCUS_UP, response=True)
+            return cli, None
+
+        except Exception as e:
+            if verbose:
+                print(f"   {Y}attempt {n}/{tries} failed:{X} {D}{e}{X}")
+            try:
+                await cli.disconnect()
+            except Exception:
+                pass
+            if n < tries:
+                await asyncio.sleep(2.5)
+    return None, e
+
+
+def why_not(addr):
+    info = sh("bluetoothctl", "info", addr)
+    print()
+    if "Paired: yes" not in info:
+        print(f"   {R}Not paired.{X} On the camera, IN THIS ORDER:")
+        print("     MENU > Network > Bluetooth Function > On")
+        print(f"     MENU > Network > Bluetooth Rmt Ctrl > On   {Y}(before pairing!){X}")
+        print("     MENU > Network > Bluetooth Settings > Pairing")
+        print("   Then, in a terminal, and PRESS OK ON THE CAMERA when asked:")
+        print(f"     {B}bluetoothctl{X}")
+        print("       agent on")
+        print("       default-agent")
+        print(f"       pair {addr}")
+        print(f"       trust {addr}")
+    else:
+        print(f"   Paired already, so check these on the camera:")
+        print(f"     {B}MENU > Network > Bluetooth Rmt Ctrl > On{X}")
+        print(f"       {D}own item under Network — off by default,{X}")
+        print(f"       {D}and 'Reset Network Set.' turns it back off{X}")
+        print("     Camera awake?  (Auto power off should be OFF)")
+        print("     Move the laptop closer — weak signal causes bluez failures.")
+    print()
+
+
+async def main():
+    print(f"\n{B}  connecting to the camera…{X}\n")
+    cli, err = await connect(ADDR)
+    if cli is None:
+        print(f"\n   {R}{B}COULD NOT CONNECT{X}")
+        why_not(ADDR)
+        return 1
+    print(f"\n   {G}{B}CONNECTED — camera accepts commands{X}")
+    print(f"   {D}now run:  run/eclipse{X}\n")
+    await cli.disconnect()
+    return 0
+
+
+try:
+    sys.exit(asyncio.run(main()))
+except KeyboardInterrupt:
+    print("\n  aborted\n"); sys.exit(130)
