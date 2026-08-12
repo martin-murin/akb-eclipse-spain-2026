@@ -58,6 +58,11 @@ The camera's own screen is the source of truth.
 [ ] run/connect        must print CONNECTED — camera accepts commands
 ```
 
+⚠️ **Once the script has sent any command, the camera's MENU and PLAYBACK
+buttons stop responding.** That is normal — control has passed to the remote.
+It returns when the script disconnects. To review images mid-session: Ctrl-C,
+look, then re-run with `--skip-checks`. **Not a fault. Do not debug it at 20:28.**
+
 ⚠️ **The camera must be in SHOOTING MODE for any remote command to work.**
 In a menu or in playback, BLE commands are **accepted and silently ignored** —
 no error on the laptop, no error on the camera, nothing fires. Half-press the

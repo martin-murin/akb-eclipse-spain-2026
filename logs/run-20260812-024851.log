@@ -1,0 +1,14 @@
+run start 02:49:09 dur=72.0
+  run burst 1 t+2.8s
+  run burst 2 t+8.8s
+  run burst 3 t+14.8s
+  run burst 4 t+20.8s
+  run burst 5 t+26.8s
+  run burst 6 t+32.8s
+  run burst 7 t+38.8s
+  run burst 8 t+44.8s
+  run burst 9 t+50.8s
+  run burst 10 t+56.8s
+  run burst 11 t+62.9s
+  run burst 12 t+68.8s
+done 12 bursts, 0 failed

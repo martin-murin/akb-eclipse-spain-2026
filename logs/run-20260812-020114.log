@@ -1,0 +1,8 @@
+phase1 start 02:01:18 dur=80.0
+  phase1 burst 1 t+2.8s
+  phase1 burst 2 t+8.8s
+  phase1 burst 3 t+14.8s
+  phase1 burst 4 t+20.8s
+  phase1 burst 5 t+26.8s
+  phase1 burst 6 t+32.8s
+  phase1 burst 7 t+38.8s

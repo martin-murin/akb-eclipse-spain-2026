@@ -1,0 +1,56 @@
+#!/usr/bin/env python
+"""
+Why can't I use the camera menu while the script is running?
+
+Three states. Try the MENU button in each and note where it works.
+    conda activate astro && run/menutest
+"""
+import asyncio, subprocess
+from bleak import BleakScanner, BleakClient
+
+ADDR = "74:7A:90:0B:FE:5E"
+RC   = "0000ff01-0000-1000-8000-00805f9b34fb"
+
+
+async def m():
+    if "Connected: yes" in subprocess.run(["bluetoothctl", "info", ADDR],
+                                          capture_output=True, text=True).stdout:
+        subprocess.run(["bluetoothctl", "disconnect", ADDR], capture_output=True)
+        await asyncio.sleep(2)
+    d = await BleakScanner.find_device_by_address(ADDR, timeout=20.0)
+    if d is None:
+        print("  camera not advertising — turn it on"); return
+    c = BleakClient(d, timeout=25.0)
+    await c.connect()
+    w = lambda b: c.write_gatt_char(RC, b, response=True)
+
+    print("\n  A · CONNECTED, nothing sent yet")
+    input("     press MENU on the camera, then ENTER here: ")
+
+    await w(bytes([1, 6])); await asyncio.sleep(0.05)
+    await w(bytes([1, 9])); await asyncio.sleep(0.6)
+    await w(bytes([1, 8])); await asyncio.sleep(0.05)
+    await w(bytes([1, 7]))
+    print("\n  B · IMMEDIATELY after a burst (buffer still writing?)")
+    input("     press MENU on the camera, then ENTER here: ")
+
+    print("\n  B2 · same burst, but 15 s later — still connected, nothing sent")
+    for i in range(15, 0, -1):
+        print(f"\r     waiting {i:2d}s (card finishing its write)…", end="", flush=True)
+        await asyncio.sleep(1)
+    print()
+    input("     press MENU on the camera, then ENTER here: ")
+
+    await c.disconnect()
+    print("\n  C · DISCONNECTED")
+    input("     press MENU on the camera, then ENTER here: ")
+
+    print("\n  Which states did MENU work in?")
+    print("    A, B2, C  (not B)  -> the camera locks its UI while WRITING the")
+    print("                          buffer to card. Not a bug — just wait ~10 s.")
+    print("    A, C only          -> the burst latches something that release()")
+    print("                          does not clear. Needs more digging.")
+    print("    only C             -> the live link locks it")
+    print("    all four           -> something else entirely\n")
+
+asyncio.run(m())
